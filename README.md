@@ -27,7 +27,7 @@ Investigación psicológica → guion → metáfora → storyboard → style fra
 
 ## Estado
 
-Repositorio inicial. Aún **no contiene el motor Python existente**, ni la biblioteca SVG de versiones anteriores. La arquitectura de `engine/` es provisional hasta revisar ese código.
+El motor de lápiz raster está importado sin modificaciones en `engine/legacy/` (ver `docs/MOTOR.md`), con tests de regresión en `tests/`. La biblioteca SVG de versiones anteriores no se importó. La reorganización del motor y la extensión hacia los modelos A+C siguen el plan de `docs/PROPUESTA_INTEGRACION_MOTOR.md`.
 
 ## Primer objetivo
 

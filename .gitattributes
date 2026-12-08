@@ -1,0 +1,3 @@
+# Los originales importados se guardan byte a byte (sin normalizar finales de línea) para que MANIFEST.sha256 valga en cualquier sistema.
+engine/legacy/** -text
+tests/referencias/*.png binary

@@ -1,0 +1,9 @@
+# Motor de lápiz (engine/legacy). Versiones con las que se generaron las referencias de tests/referencias/.
+numpy==2.5.4
+scipy==1.18.1
+Pillow==12.3.0
+shapely==2.2.0
+# Solo para hibrido.py (pasar a lápiz un dibujo hecho a mano)
+scikit-image==0.26.0
+opencv-python-headless==5.0.0.93
+svgelements==1.9.6
