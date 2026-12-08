@@ -23,3 +23,5 @@ Thumbs.db
 # Output intermediates (retain curated examples under assets/)
 tmp/
 .cache/
+out/
+engine/legacy/estudio_lapiz/
