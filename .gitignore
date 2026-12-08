@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# JS
+node_modules/
+dist/
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Security
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Output intermediates (retain curated examples under assets/)
+tmp/
+.cache/
