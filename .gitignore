@@ -23,3 +23,8 @@ Thumbs.db
 # Output intermediates (retain curated examples under assets/)
 tmp/
 .cache/
+
+# Local agent coordinator state and secrets
+.local/
+.env
+.env.*
