@@ -89,5 +89,21 @@ La tinta queda cerca de la lámina: ansiedad 9,9 → 10,1 %, rumiación 12,9 →
 python calco_v4.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector   # → estudio_lapiz/mente_en_movimiento_v4/ (1800 px)
 python comparar_v4.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector # → revision/control/v4/
 python prueba_vertical.py autocritica_corrector,rumiacion_pelicula v4
-python -m unittest pruebas_control -v                                                  # 5 pruebas: v2 y v3 intactos, perro idéntico v1 = v3 = v4
+python -m unittest pruebas_control -v                                                  # v2 y v3 intactos, perro idéntico v1 = v3 = v4 (7 pruebas desde la ronda A/B/C/D)
+```
+
+### Ronda A/B/C/D (revisión de ChatGPT en #24)
+Detalle, tablas y límites en [`revision/control/v4/INFORME_V4.md`](revision/control/v4/INFORME_V4.md).
+
+`calco_v4.py` suma la guardia de uniones (activa por defecto) y dos variantes apagadas por defecto:
+- `organico`: grosor y presión medidos en la lámina, punto a punto;
+- `tenues`: las líneas finas y claras de la lámina se calcan como línea.
+
+```
+CALCO_SALIDA=estudio_lapiz/mente_en_movimiento_v4c CALCO_P='{"organico":true}' python calco_v4.py <ids>                 # C
+CALCO_SALIDA=estudio_lapiz/mente_en_movimiento_v4d CALCO_P='{"organico":true,"tenues":true}' python calco_v4.py <ids>   # D
+python topologia.py <ids>          # cortes, tramos deshilachados, líneas tenues, conexiones falsas, espacios → revision/control/v4/topologia.md
+python comparar_v4.py <ids>        # lámina | A | B | C | D, entera y por zonas → revision/control/v4/<id>.jpg, <id>_zonas.jpg
+python vertical_v4.py autocritica_corrector,rumiacion_pelicula   # 1080×1920 y másteres 2160×3840 → revision/control/v4/9x16/
+python -m unittest pruebas_control -v                            # 7 pruebas (no son aprobación estética)
 ```

@@ -12,6 +12,23 @@ Cambios respecto de v3:
   con 0,61 queda en ±4 %;
 - salida en alta: se guarda el lienzo interno (2× = 1800 px de ancho) en vez de reducirlo a 900;
 - relleno parejo: el tono claro se suaviza (mediana + gauss) para quitar manchas redondas y moteado; las masas no;
+- guardia de uniones (revisión de ChatGPT en #24): un extremo solo se extiende si el tramo que lo separa del otro trazo
+  es tinta en la lámina (≥ P["guardia_tinta"] de sus muestras). Si en la lámina hay papel, es una interrupción
+  original: no se cierra y la punta queda libre. Cada pieza deja _registro_<id>.json con uniones hechas y rechazadas;
+- organico (variante C, apagada por defecto): grosor y presión de cada punto medidos en la lámina (núcleo de la
+  línea y oscuridad), suavizados a lo largo del trazo y acotados a [org_min, org_max] × la mediana del trazo, de
+  modo que la variación nunca abre un corte. Sin temblor, sin ruido de presión ni cinemática inventada: la
+  irregularidad sale solo de la fuente. Cerca de cada punta el grosor no pasa de la mediana (el núcleo se ensancha
+  en los cruces) y los trazos se combinan por máximo: las uniones no forman «nudos» más oscuros;
+- tenues (variante D, apagada por defecto): líneas finas y claras de la lámina (más claras que el umbral de tinta,
+  p. ej. los hombros de las figuritas de la película) se detectan como oscuro angosto sobre su fondo (black top-hat
+  de ~3 px de la lámina), angostas (< tenue_ancho), sobre papel (fondo ≥ tenue_fondo; no el borde de una mancha de
+  tono), fuera de zonas de color, largas (≥ tenue_largo) y con largo propio (≥ tenue_lejos) lejos del halo de las
+  líneas de tinta (así no
+  se calca el anillo claro que rodea cada línea). Se calcan como línea con el medio de
+  detalle y la presión de su contraste medido (0,55–1), en vez de quedar como mancha gris borrosa en el tono. Si un
+  mismo trazo es en parte oscuro y en parte tenue (cabeza y hombros de una figurita), con organico el grosor y la
+  presión se toman punto a punto en valor absoluto, para que la parte tenue no afine la oscura;
 - probados y APAGADOS por defecto (empeoraban la forma o sumaban ruido): masa_nitida (relleno parejo dentro del
   contorno vectorizado: redondeaba los dientes de los engranajes y aplanaba el pelo) y enfocar_masas (unsharp).
   Límite: masas y rellenos no pueden ser más nítidos que la lámina (~200 px por celda); las líneas sí, son vectoriales.
@@ -63,7 +80,8 @@ import mente as M
 
 P = dict(interp=Image.BICUBIC, nucleo=0.42, factor_w=0.61, w_min=1.8, w_max=7.0, halo=1.25, largo_min=1.6,
          simpl=0.22, ak_min=0.075, grano=0.6,
-         hueco_max=3.0, hueco_min=0.6, hueco_lado=4.0, hueco_zona=1.2, dist_tinta=20.0, union=1.6, union_t=0.8, punta=0.7, hd=True, suavizar_tono=1.6, masa_nitida=False, enfocar_masas=0.0, halo_croma=2.2)
+         hueco_max=3.0, hueco_min=0.6, hueco_lado=4.0, hueco_zona=1.2, dist_tinta=20.0, union=1.6, union_t=0.8, punta=0.7, hd=True, suavizar_tono=1.6, masa_nitida=False, enfocar_masas=0.0, union_guardia=True, guardia_tinta=0.9,
+         tenues=False, tenue_c=0.10, tenue_ancho=1.6, tenue_largo=4.0, tenue_lejos=2.0, tenue_fondo=0.85, organico=False, org_min=0.65, org_max=1.35, pres_min=0.85, pres_max=1.1, org_suave=2.5, halo_croma=2.2)
 import json as _json
 P.update(_json.loads(os.environ.get("CALCO_P", "{}")))          # pruebas: CALCO_P='{"factor_w": 0.6}'
 
@@ -307,9 +325,13 @@ def poligonos_de(mask, min_area=30.0, suav=1.5, simpl=0.8):
 
 
 # ------------------------------------------------------------------ calco
-def conectar(caminos, radio):
+def conectar(caminos, radio, guia=None, stats=None):
     """v4 · Para cada camino, (inicio_unido, fin_unido). Un extremo está unido si otro camino pasa a ≤ radio px; si
-    pasa a más de 1,5 px, el extremo se extiende hasta su punto más cercano (cierra el hueco). Modifica caminos."""
+    pasa a más de 1,5 px, el extremo se extiende hasta su punto más cercano (cierra el hueco). Modifica caminos.
+    guia: máscara de tinta de la lámina; con ella, el hueco solo se cierra si el tramo es tinta en la fuente."""
+    stats = {} if stats is None else stats
+    for c in ("extremos", "unidos", "extendidos", "rechazados"):
+        stats.setdefault(c, 0)
     from scipy.spatial import cKDTree
     validos = [i for i, c in enumerate(caminos) if len(c) >= 2]
     if len(validos) < 2:
@@ -331,14 +353,100 @@ def conectar(caminos, radio):
                 continue
             j = min(vec, key=lambda j: (pts[j][0] - p[0]) ** 2 + (pts[j][1] - p[1]) ** 2)
             q = (float(pts[j][0]), float(pts[j][1]))
+            stats["extremos"] += 1
             if math.dist(p, q) > 1.5:
+                if guia is not None and P["union_guardia"]:
+                    n_m = max(3, int(math.dist(p, q) * 2))
+                    xs = np.clip(np.round(np.linspace(p[0], q[0], n_m)).astype(int), 0, guia.shape[1] - 1)
+                    ys = np.clip(np.round(np.linspace(p[1], q[1], n_m)).astype(int), 0, guia.shape[0] - 1)
+                    if guia[ys, xs].mean() < P["guardia_tinta"]:     # papel en la lámina: interrupción original
+                        stats["rechazados"] += 1
+                        stats.setdefault("rechazos", []).append([round(p[0], 1), round(p[1], 1), round(q[0], 1), round(q[1], 1)])
+                        flags.append(False)
+                        continue
+                stats["extendidos"] += 1
                 if es_inicio:
                     cam.insert(0, q)
                 else:
                     cam.append(q)
+            stats["unidos"] += 1
             flags.append(True)
         out.append(tuple(flags))
     return out
+
+
+def perfil(cam, v, lo, hi, suave):
+    """v4c · valores medidos a lo largo del camino → relativos a su mediana, sin picos de 1 px (mediana móvil),
+    suavizados (gauss) y acotados a [lo, hi]. Devuelve un factor por punto del camino."""
+    v = np.asarray(v, np.float32)
+    med = float(np.median(v)) if len(v) else 1.0
+    if med <= 1e-6:
+        return np.ones(len(v), np.float32)
+    k = max(1, int(suave))
+    r = ndi.median_filter(v / med, size=2 * k + 1, mode="nearest")
+    r = ndi.gaussian_filter1d(r, max(0.5, suave / 2), mode="nearest")
+    return np.clip(r, lo, hi)
+
+
+def trazo_fiel(h, pts, medio, anchos, presiones, cam):
+    """v4c · trazo sin azar: el mismo dibujo de grafito que lapiz.Hoja.trazo (perfil, diente y grano del medio), pero el
+    radio y la presión de cada punto vienen de la lámina (anchos/presiones, por punto de cam) en vez de ruido,
+    temblor y cinemática. Los valores se pasan del camino original a la curva suavizada por largo relativo."""
+    m = M.Lz.MEDIOS[medio]
+    ss = h.ss
+    c = h._spline(pts, False)
+    if len(c) < 2:
+        return
+    def largo_rel(q):
+        s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(np.asarray(q, float), axis=0).T))])
+        return s / (s[-1] or 1.0)
+    tc, tq = largo_rel(c), largo_rel(cam)
+    W = np.interp(tc, tq, anchos)
+    Pz = np.interp(tc, tq, presiones)
+    # extremos: el núcleo de la lámina se ensancha donde dos líneas se juntan; cerca de cada punta el grosor no pasa
+    # de la mediana del trazo (si en la fuente afina, se respeta)
+    s_c = tc * (np.hypot(*np.diff(np.asarray(c, float), axis=0).T).sum())
+    cerca = (s_c < 2.0 * np.median(W)) | (s_c[-1] - s_c < 2.0 * np.median(W))
+    W = np.where(cerca, np.minimum(W, np.median(W)), W)
+    cs = [(x * ss, y * ss) for x, y in c]
+    Pr = [float(max(0.0, min(1.4, p))) for p in Pz]
+    Rr = [float(max(0.5, w * ss * (0.55 + 0.45 * min(1.25, p)))) for w, p in zip(W, Pz)]
+    xs = [q[0] for q in cs]; ys = [q[1] for q in cs]
+    rmax = max(Rr) + 2
+    x0, y0 = max(0, int(min(xs) - rmax)), max(0, int(min(ys) - rmax))
+    x1, y1 = min(h.W * ss, int(max(xs) + rmax) + 1), min(h.H * ss, int(max(ys) + rmax) + 1)
+    if x1 <= x0 or y1 <= y0:
+        return
+    from PIL import ImageDraw
+    lab = Image.new("I", (x1 - x0, y1 - y0), 0)
+    dr = ImageDraw.Draw(lab)
+    for i in range(len(cs) - 1):
+        dr.line([(cs[i][0] - x0, cs[i][1] - y0), (cs[i + 1][0] - x0, cs[i + 1][1] - y0)], fill=i + 1, width=1)
+    L_ = np.array(lab, dtype=np.int32)
+    if not L_.any():
+        return
+    d, inds = ndi.distance_transform_edt(L_ == 0, return_indices=True)
+    idx = np.clip(L_[inds[0], inds[1]] - 1, 0, len(Rr) - 1)
+    R = np.array(Rr, np.float32)[idx]
+    Pp = np.array(Pr, np.float32)[idx]
+    prof = np.clip(1 - (d / R) ** m["borde"], 0, 1)
+    prof[d > R] = 0
+    hh = (h.h_grueso if m["grano"] == "grueso" else h.h_fino)[y0:y1, x0:x1]
+    eff = Pp * prof
+    dep = np.clip((eff * (1 + m["diente"]) - hh * m["diente"]) / m["suave"], 0, 1) * m["opac"] * (eff > 0)
+    a = dep * m["oscuro"]
+    col = np.array(m["color"], np.float32) / 255.0
+    # uniones planas: los trazos se combinan por máximo (no se oscurece donde dos se superponen, sin «nudos»)
+    if getattr(h, "_fiel_base", None) is None:
+        h._fiel_base = h.img.copy()
+        h._fiel_A = np.zeros(h.img.shape[:2], np.float32)
+        h._fiel_C = np.zeros_like(h.img)
+    A = h._fiel_A[y0:y1, x0:x1]
+    Cc = h._fiel_C[y0:y1, x0:x1]
+    gana = a > A
+    A[gana] = a[gana]
+    Cc[gana] = col
+    h.img[y0:y1, x0:x1] = h._fiel_base[y0:y1, x0:x1] * (1 - A[..., None]) + Cc * A[..., None]
 
 
 def variante(nombre, u0, u1):
@@ -505,6 +613,27 @@ def calcar(ref, caja=None, ancho=900, seed=1, paleta=None, debug=None, borrar=No
     perforada = ndi.binary_dilation(huecos, iterations=max(1, int(P["hueco_zona"] * esc))) & fina
     fina = fina & ~perforada
     # v3 · tinta de color: se borra con su halo y se redibuja con su color
+    tenue = np.zeros_like(fina)
+    if P["tenues"]:                                  # v4d · líneas finas y claras de la lámina (hombros de las figuritas,
+        s_th = int(3 * esc) | 1                      # contornos de ventanas): con el umbral de tinta quedaban en el tono
+        fondo_t = ndi.grey_closing(lum, size=(s_th, s_th))
+        th = fondo_t - lum                                           # «black top-hat»: oscuro angosto sobre su fondo
+        tenue = (th > P["tenue_c"] * papel_l) & ~tinta & (sat < 0.15) & ~es_color
+        tenue &= fondo_t > P["tenue_fondo"] * papel_l                # sobre papel: no el borde de una mancha de tono
+        tenue &= ~ndi.binary_dilation(masa | trama | textura | perforada, iterations=r1)
+        tenue = remove_small_objects(binary_closing(tenue, disk(1)), int((1.2 * esc) ** 2))
+        lab_t, n_t = ndi.label(tenue)
+        if n_t:
+            ancho_t = np.asarray(ndi.maximum(ndi.distance_transform_edt(tenue), lab_t, np.arange(1, n_t + 1)))
+            lejos = ~ndi.binary_dilation(tinta, iterations=max(1, int(P["halo"] * esc)))   # fuera del halo de las líneas
+            sk_t = skeletonize(tenue)
+            largo_t = np.asarray(ndi.sum(sk_t, lab_t, np.arange(1, n_t + 1)))
+            propio_t = np.asarray(ndi.sum(sk_t & lejos, lab_t, np.arange(1, n_t + 1)))
+            ok = np.flatnonzero((ancho_t < P["tenue_ancho"] * esc) & (largo_t >= P["tenue_largo"] * esc)
+                                & (propio_t >= P["tenue_lejos"] * esc)) + 1
+            tenue = np.isin(lab_t, ok)
+        fina = fina | tenue
+        contraste_t = th
     sk = skeletonize(fina & ~es_punto)
     caminos = unir(recorrer(sk), tol=1.5 * r1)
     rn = max(1, int(0.8 * esc))
@@ -617,11 +746,24 @@ def calcar(ref, caja=None, ancho=900, seed=1, paleta=None, debug=None, borrar=No
         rr = max(0.45 * r, 0.6)
         L.h.trazo(list(zip(x + rr * np.cos(t), y + rr * np.sin(t))), "mm_contorno", w=float(np.clip(1.0 * r, 1.6, 12.0)),
                   presion=1.0, seed=L.rng.random(), temblor=0.2)
-    uniones = conectar(caminos, P["union"] * esc)            # v4 · extremos que tocan otro trazo (y puentes cortos)
+    reg = dict(organico=bool(P["organico"]), union_guardia=bool(P["union_guardia"]))
+    guia = ndi.binary_dilation(tinta, iterations=1)                # tinta de la lámina (1 px de tolerancia)
+    uniones = conectar(caminos, P["union"] * esc, guia=guia, stats=reg)   # v4 · extremos que tocan otro trazo
+    oscuridad = np.clip(papel_l - ndi.minimum_filter(lum, size=2 * rn + 1), 0, None)
     for cam, medio, (u0, u1) in zip(caminos, medios, uniones):
         if len(cam) < 2:
             continue
         medio = variante(medio, u0, u1)
+        p_t, en_t = 1.0, 0.0
+        if P["tenues"] and tenue.any():             # v4d · línea tenue: fina y con la presión de su contraste
+            t_cam = np.array([tenue[int(y), int(x)] for x, y in cam])
+            en_t = float(t_cam.mean())
+            c_ref = max(1e-3, papel_l - float(np.median(lum[nuc]))) if nuc.any() else papel_l * 0.6
+            pt_cam = np.clip(np.array([contraste_t[int(y), int(x)] for x, y in cam]) / c_ref, 0.55, 1.0)
+            mixto = P["organico"] and 0.1 < en_t < 0.9   # oscura y tenue en el mismo trazo: se resuelve punto a punto
+            if en_t > 0.5 and not mixto:
+                p_t = float(np.median(pt_cam))
+                medio = variante("mm_detalle", u0, u1)
         ls = LineString(cam)
         if ls.length < P["largo_min"] * esc:
             continue
@@ -629,11 +771,27 @@ def calcar(ref, caja=None, ancho=900, seed=1, paleta=None, debug=None, borrar=No
         pts = chaikin(pts, 2)
         wsrc = (2 * np.median([dt[int(y), int(x)] for x, y in cam]) + 1) / esc       # grosor del núcleo, px de la lámina
         w = float(np.clip(P["factor_w"] * wsrc * esc, P["w_min"], P["w_max"]))          # grosor relativo a la figura, como en la lámina
+        if P["organico"]:                         # variante C: grosor y presión medidos en la lámina, punto a punto
+            wl = 2 * np.array([dt[int(y), int(x)] for x, y in cam]) + 1
+            pl = np.array([oscuridad[int(y), int(x)] for x, y in cam])
+            pres = perfil(cam, pl, P["pres_min"], P["pres_max"], P["org_suave"] * esc)
+            if P["tenues"] and 0.1 < en_t < 0.9:     # mixto (cabeza oscura + hombros tenues): grosor absoluto medido,
+                k_s = max(1, int(P["org_suave"] * esc))   # no relativo a la mediana (que la dominaría la parte tenue)
+                w_abs = ndi.gaussian_filter1d(ndi.median_filter(wl.astype(np.float32), size=2 * k_s + 1, mode="nearest"),
+                                              max(0.5, k_s / 2), mode="nearest")
+                anchos = np.clip(P["factor_w"] * w_abs, P["w_min"], P["w_max"])
+                pres = pres * ndi.gaussian_filter1d(np.where(t_cam, pt_cam, 1.0).astype(np.float32), max(0.5, k_s / 2),
+                                                    mode="nearest")
+            else:
+                anchos = perfil(cam, wl, P["org_min"], P["org_max"], P["org_suave"] * esc) * w
+                pres = p_t * pres
+            trazo_fiel(L.h, pts, medio, anchos, pres, cam)
+            continue
         if ls.length > 60 * e:
             L.h.linea_mano(pts, medio, w=w, closed=False, partir=1e9, repaso=0.0, seed=L.rng.random(),
-                           presion=1.0, peso_luz=0.0)
+                           presion=1.0 * p_t, peso_luz=0.0)
         else:
-            L.h.trazo(pts, medio, w=w, presion=0.95, seed=L.rng.random(), temblor=0.5)
+            L.h.trazo(pts, medio, w=w, presion=0.95 * p_t, seed=L.rng.random(), temblor=0.5)
     for c, m, dtc in finos_color:
         for cam in recorrer(skeletonize(m)):
             if len(cam) >= 2 and LineString(cam).length > 2.5 * esc:
@@ -652,7 +810,24 @@ def calcar(ref, caja=None, ancho=900, seed=1, paleta=None, debug=None, borrar=No
         dbg[crom_ras.astype(bool) & fina] = (60, 60, 255)            # v3 · líneas que se dibujan en color
         dbg[sk] = (255, 0, 0)
         dbg[perforada] = (230, 140, 0)
+        dbg[tenue & ~sk] = (0, 170, 170)                              # v4d · líneas tenues
         Image.fromarray(dbg).save(debug)
+        # v4 · mapa de capas: qué es vector (se redibuja nítido a cualquier tamaño) y qué sigue siendo raster de la
+        # lámina (~200 px por celda, ampliado): tono claro, masas oscuras y zonas perforadas
+        cap = np.zeros((H, ancho, 3), np.uint8) + 255
+        cap[(a_c > 0.05) | (a_k > P["ak_min"])] = (250, 214, 165)                     # tono raster
+        cap[masa | perforada] = (225, 120, 50)                                          # masa raster
+        for cam in caminos:
+            if len(cam) >= 2:
+                cv2.polylines(cap, [np.round(np.array(cam)).astype(np.int32).reshape(-1, 1, 2)], False, (20, 20, 20), 2)
+        for x, y, r in puntos:
+            cv2.circle(cap, (int(x), int(y)), max(1, int(r)), (20, 20, 20), -1)
+        Image.fromarray(cap).save(debug.replace("_debug_", "_capas_"))
+        reg["px_tono_raster"] = int(((a_c > 0.05) | (a_k > P["ak_min"])).sum())
+        reg["px_masa_raster"] = int((masa | perforada).sum())
+        reg["px_total"] = int(H * ancho)
+    reg["caminos"] = int(sum(len(c) >= 2 for c in caminos))
+    L.registro = reg
     return L
 
 
@@ -669,6 +844,8 @@ def main():
             continue
         L = calcar(ref, caja, ancho=900, seed=7, debug=os.path.join(SALIDA, f"_debug_{k}.png"), borrar=borrar)
         p = guardar(L, os.path.join(SALIDA, f"{k}.png"))
+        with open(os.path.join(SALIDA, f"_registro_{k}.json"), "w", encoding="utf-8") as f:
+            _json.dump(L.registro, f, ensure_ascii=False, indent=1)
         print(f"{p}  · sin color {L.sin_color():.0f}%")
 
 
