@@ -69,3 +69,25 @@ python control.py
 python -m unittest pruebas_control -v
 python catalogo_modular.py "<ruta a ted-style>"
 ```
+
+## Tercera ronda: v4, trazo y píxeles primero
+Pedido de la persona responsable (9/12): primero lo que afecta a toda la imagen (trazo, calidad, resolución); el color y los detalles chicos van al final. `calco.py`, `calco_v2.py` y `calco_v3.py` quedan intactos; los cambios van en `calco_v4.py`.
+
+| defecto (en todas las piezas) | v3 | v4 |
+|---|---|---|
+| líneas largas cortadas | `linea_mano` partía cada contorno en tramos con huecos y repasos corridos | un solo trazo continuo |
+| uniones con muesca granulada | las dos puntas se afinaban justo en el cruce | el extremo que toca otro trazo casi no se afina (`union_t`); si queda a ≤ 1,6 px, se extiende hasta tocarlo |
+| puntas deshilachadas | afinado hasta 0,45 / 0,2 del grosor | puntas libres a ≥ 0,7 (`punta`) |
+| resolución | 900 px de ancho: el lienzo interno 2× se reducía al guardar | 1800 px de ancho: se guarda el lienzo interno (`hd`) |
+| relleno moteado | manchas redondas del filtro | tono claro suavizado (`suavizar_tono`); las masas no se tocan |
+
+La tinta queda cerca de la lámina: ansiedad 9,9 → 10,1 %, rumiación 12,9 → 12,6 %, autocrítica 8,1 → 8,4 % (`factor_w` 0,61).
+
+**Límite:** las líneas son vectoriales y ganan nitidez a 1800 px. Las masas y los rellenos salen de una celda de unos 200 px y no pueden ser más nítidos que eso. Probé dos variantes y las dejé apagadas: `masa_nitida` redondeaba los dientes de los engranajes y aplanaba el pelo, y `enfocar_masas` sumaba ruido.
+
+```
+python calco_v4.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector   # → estudio_lapiz/mente_en_movimiento_v4/ (1800 px)
+python comparar_v4.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector # → revision/control/v4/
+python prueba_vertical.py autocritica_corrector,rumiacion_pelicula v4
+python -m unittest pruebas_control -v                                                  # 5 pruebas: v2 y v3 intactos, perro idéntico v1 = v3 = v4
+```

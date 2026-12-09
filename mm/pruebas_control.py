@@ -1,8 +1,8 @@
 """Pruebas de no regresión de la ronda de control (método de ChatGPT, canal #7).
 
 - los archivos copiados del motor, las láminas, el YAML y las plantillas siguen idénticos (MANIFEST.sha256);
-- calco_v2.py sigue como se publicó en la PR #23 (v3 es una copia aparte);
-- el perro canónico (SVG) sale IGUAL por la vía de calco.py y la de calco_v3.py, y coincide con la pieza publicada;
+- calco_v2.py y calco_v3.py siguen como se publicaron en la PR #23 (v4 es una copia aparte);
+- el perro canónico (SVG) sale IGUAL por la vía de calco.py, calco_v3.py y calco_v4.py, y coincide con la pieza publicada;
 - calco_v3 es determinista (misma semilla → mismos píxeles).
 
 Uso: python -m unittest pruebas_control -v      (≈ 1–2 min)
@@ -13,6 +13,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+SHA_CALCO_V3 = "13d3551259fa6e0f28371a5a5e4a4bf8216e9dbd700257f7670ee4cbb47a6b35"
 SHA_CALCO_V2 = "4bb44c70f42d1ab590b4fb4341881f07f8d7b54be8d2b6012b8bbaab84dc7095"
 
 
@@ -45,12 +46,16 @@ class Control(unittest.TestCase):
     def test_calco_v2_intacto(self):
         self.assertEqual(sha(os.path.join(AQUI, "calco_v2.py")), SHA_CALCO_V2)
 
+    def test_calco_v3_intacto(self):
+        self.assertEqual(sha(os.path.join(AQUI, "calco_v3.py")), SHA_CALCO_V3)
+
     def test_perro_no_regresion(self):
-        import calco, calco_v3
-        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
-            p1, p3 = render_perro(calco, a), render_perro(calco_v3, b)
-        self.assertEqual(p1.shape, p3.shape)
-        self.assertEqual(int(np.abs(p1 - p3).max()), 0, "v3 cambió el perro")
+        import calco, calco_v3, calco_v4
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tempfile.TemporaryDirectory() as c:
+            p1, p3, p4 = render_perro(calco, a), render_perro(calco_v3, b), render_perro(calco_v4, c)
+        for nom, p in (("v3", p3), ("v4", p4)):
+            self.assertEqual(p1.shape, p.shape)
+            self.assertEqual(int(np.abs(p1 - p).max()), 0, f"{nom} cambió el perro")
         pub = np.asarray(Image.open(os.path.join(AQUI, "revision", "piezas", "depresion_perro_gigante.jpg")).convert("RGB"))
         self.assertEqual(pub.shape, p1.shape)
         self.assertLess(float(np.abs(pub.astype(np.int16) - p1).mean()), 2.0, "difiere de la pieza publicada (JPG q90)")
