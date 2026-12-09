@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" width="900" height="1000">
+  <!-- MODO HÍBRIDO · plantilla de forma: "autoabrazo" (consuelo, contención).
+       Capas de atrás hacia adelante; cada forma con relleno BLANCO tapa las líneas de lo que está debajo.
+       Trazo 4 = línea principal · trazo 2 = detalle · relleno negro = masa de grafito · relleno gris = rayado -->
+  <g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- torso (abierto abajo: el borde inferior no se dibuja) -->
+    <path d="M268,1000 C262,900 250,700 250,590 C300,572 372,562 402,545 C408,525 410,500 408,474 L492,474 C490,500 492,525 498,545 C528,562 600,572 650,590 C650,700 638,900 632,1000"/>
+    <!-- brazos superiores -->
+    <path d="M250,590 C206,606 188,640 186,700 C184,760 200,820 240,860 L300,840 C296,760 290,700 278,650 Z"/>
+    <path d="M650,590 C694,606 712,640 714,700 C716,760 700,820 660,860 L600,840 C604,760 610,700 622,650 Z"/>
+    <!-- antebrazo de atrás (izq. → hombro der.) y su mano agarrando el brazo -->
+    <path d="M558,676 C460,722 350,770 250,817 A32,32 0 0 0 278,875 C380,826 480,772 582,724 Z"/>
+    <path d="M558,676 C585,664 600,652 619,641 C650,626 680,618 698,628 C706,640 712,662 714,690 C700,700 670,704 647,699 C620,705 600,714 582,724 Z"/>
+    <!-- antebrazo de adelante (der. → hombro izq.) y su mano -->
+    <path d="M342,676 C440,722 550,770 650,817 A32,32 0 0 1 622,875 C520,826 420,772 318,724 Z"/>
+    <path d="M342,676 C315,664 300,652 281,641 C250,626 220,618 202,628 C194,640 188,662 186,690 C200,700 230,704 253,699 C280,705 300,714 318,724 Z"/>
+    <!-- orejas y cara -->
+    <path d="M340,352 C312,346 298,372 302,396 C306,418 322,430 346,428 Z"/>
+    <path d="M560,352 C588,346 602,372 598,396 C594,418 578,430 554,428 Z"/>
+    <ellipse cx="450" cy="330" rx="122" ry="152"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+    <!-- dedos -->
+    <path d="M630,655 C655,650 680,647 704,648"/>
+    <path d="M636,672 C660,670 686,668 710,669"/>
+    <path d="M641,688 C664,688 688,687 712,686"/>
+    <path d="M270,655 C245,650 220,647 196,648"/>
+    <path d="M264,672 C240,670 214,668 190,669"/>
+    <path d="M259,688 C236,688 212,687 188,686"/>
+    <!-- cara: consuelo -->
+    <path d="M372,360 Q394,371 416,360"/>
+    <path d="M484,360 Q506,371 528,360"/>
+    <path d="M374,330 Q394,323 414,316"/>
+    <path d="M486,316 Q506,323 526,330"/>
+    <path d="M455,374 L445,418 L460,423"/>
+    <path d="M434,456 Q450,461 466,455"/>
+  </g>
+  <!-- pelo con rodete (masas de grafito) -->
+  <path fill="#000" d="M330,372 C312,300 320,196 398,166 C436,152 470,152 506,164 C584,192 592,300 570,372 C560,320 550,282 530,252 C504,224 478,216 452,216 C424,216 396,224 370,252 C350,282 338,320 330,372 Z"/>
+  <circle fill="#000" cx="450" cy="120" r="44"/>
+  <!-- sombra marcada bajo el mentón -->
+  <path fill="#aaa" d="M410,484 C430,500 470,500 490,484 L492,522 C470,532 430,532 408,522 Z"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" width="900" height="1000">
+  <!-- MODO HÍBRIDO · plantilla de forma: "manos al pecho" (autocuidado, gratitud).
+       Trazo 4 = línea principal · trazo 2 = detalle · relleno negro = masa de grafito · relleno gris = rayado -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- cabeza (sólo lo visible bajo el pelo) y orejas -->
+    <path id="contorno-cara" stroke-width="4" d="M332,369 A122,152 0 0 0 568,369"/>
+    <path stroke-width="4" d="M331,358 C312,350 300,372 304,395 C307,415 322,428 344,426"/>
+    <path stroke-width="4" d="M569,358 C588,350 600,372 596,395 C593,415 578,428 556,426"/>
+    <!-- cara -->
+    <g stroke-width="2">
+      <path d="M372,357 Q394,370 416,359"/>
+      <path d="M484,359 Q506,370 528,357"/>
+      <path d="M376,326 Q395,319 414,323"/>
+      <path d="M486,323 Q505,319 524,326"/>
+      <path d="M455,372 L445,418 L460,423"/>
+      <path d="M428,452 Q450,463 472,451"/>
+    </g>
+    <!-- cuello y hombros -->
+    <path stroke-width="4" d="M408,474 C410,500 408,525 402,545"/>
+    <path stroke-width="4" d="M492,474 C490,500 492,525 498,545"/>
+    <path stroke-width="2" d="M404,548 C428,578 472,578 496,548"/>
+    <!-- brazo izquierdo (del lector) -->
+    <path stroke-width="4" d="M402,545 C372,562 300,572 248,590 C205,606 188,640 184,700 C180,760 182,820 190,872"/>
+    <path stroke-width="4" d="M190,872 C196,900 225,906 255,890 C300,862 345,830 384,800"/>
+    <path stroke-width="2" d="M262,668 C262,720 258,780 262,836"/>
+    <path stroke-width="4" d="M262,836 C300,800 340,770 376,742"/>
+    <!-- brazo derecho -->
+    <path stroke-width="4" d="M498,545 C528,562 600,572 652,590 C695,606 712,640 716,700 C720,760 718,820 710,872"/>
+    <path stroke-width="4" d="M710,872 C704,900 675,906 645,890 C600,862 560,830 518,800"/>
+    <path stroke-width="2" d="M638,668 C638,720 642,780 638,836"/>
+    <path stroke-width="4" d="M638,836 C600,800 562,770 528,742"/>
+    <!-- torso bajo los antebrazos -->
+    <path stroke-width="4" d="M284,902 C292,930 294,958 292,990"/>
+    <path stroke-width="4" d="M616,902 C608,930 606,958 608,990"/>
+    <!-- mano de abajo: asoman dos dedos por arriba, hacia el otro hombro -->
+    <path stroke-width="4" d="M462,724 C478,708 500,696 522,690 C534,687 538,699 528,703 C512,709 498,716 486,729"/>
+    <path stroke-width="4" d="M488,731 C504,717 526,707 548,703 C560,701 562,713 552,716 C536,721 522,727 512,736"/>
+    <!-- mano de arriba (palma sobre el corazón, dedos hacia el otro hombro) -->
+    <path stroke-width="4" d="M528,742 C505,736 480,730 458,724 C430,718 400,712 382,712 C368,712 366,728 380,730 C366,732 364,748 378,750 C366,754 368,770 384,770 C376,776 382,788 396,786 C412,786 428,788 446,790 C470,794 495,798 518,800"/>
+    <g stroke-width="2">
+      <path d="M452,738 C430,734 404,731 382,730"/>
+      <path d="M452,754 C428,752 402,750 380,750"/>
+      <path d="M452,770 C432,770 408,770 386,771"/>
+      <path d="M506,760 C496,768 486,772 474,774"/>
+    </g>
+  </g>
+  <!-- pelo: masa de grafito -->
+  <path fill="#000" d="M326,372 C306,300 316,190 395,160 C430,147 475,147 510,158 C590,185 600,300 574,372 C566,330 556,285 538,255 C510,222 478,212 452,214 C420,214 386,226 362,256 C344,282 334,330 326,372 Z"/>
+  <!-- sombra marcada: debajo del mentón, sobre el cuello -->
+  <path fill="#aaa" d="M412,486 C430,500 470,500 488,486 L490,520 C470,532 430,532 410,520 Z"/>
+</svg>

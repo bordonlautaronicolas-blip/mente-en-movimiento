@@ -1,0 +1,6 @@
+# Los archivos copiados del motor se guardan byte a byte (MANIFEST.sha256).
+*.py -text
+*.yaml -text
+*.svg -text
+*.png binary
+*.jpg binary

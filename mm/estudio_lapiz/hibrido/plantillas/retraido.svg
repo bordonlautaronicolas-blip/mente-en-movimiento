@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <!-- MODO HÍBRIDO · plantilla de forma: "retraído" (tristeza, poca energía): sentado abrazando las rodillas,
+       la cara escondida. Vista de costado. Capas de atrás hacia adelante; relleno blanco tapa lo de abajo. -->
+  <g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- espalda encorvada -->
+    <path d="M300,756 C262,660 270,530 352,458 C392,424 448,420 486,442 L540,610 C500,690 430,736 386,758 Z"/>
+    <!-- pierna doblada (muslo + canilla + pie) -->
+    <path d="M330,758 C400,640 470,524 542,460 C564,440 600,446 608,472 C614,560 618,650 626,720 C652,728 690,736 706,748 C710,760 692,764 670,762 L594,762 C586,690 578,610 570,544 C520,612 440,700 384,762 Z"/>
+    <!-- brazo que rodea las piernas -->
+    <path d="M398,482 C392,452 420,436 452,440 C462,442 470,452 472,470 C470,520 480,560 502,588 C540,572 580,564 618,562 C632,568 634,584 622,598 C584,602 542,612 502,636 C488,646 468,646 456,632 C424,594 404,540 398,482 Z"/>
+    <!-- mano adelante de la canilla -->
+    <path d="M600,560 C620,554 640,566 642,582 C644,598 628,606 608,602 Z"/>
+    <!-- cabeza apoyada en las rodillas -->
+    <ellipse cx="508" cy="384" rx="84" ry="76"/>
+    <path d="M548,398 C560,392 572,402 568,416 C564,428 552,430 544,424 Z"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+    <path d="M616,568 C626,572 632,580 632,590"/>
+    <path d="M606,580 C614,584 620,592 620,600"/>
+    <path d="M440,560 C452,566 466,568 478,566"/>
+    <!-- lluvia chiquita arriba (lo que pesa) -->
+    <path d="M640,250 L632,272"/><path d="M664,246 L656,268"/><path d="M688,250 L680,272"/>
+  </g>
+  <g fill="#fff" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M610,236 C606,212 630,198 648,208 C656,190 690,188 700,208 C720,206 732,226 720,240 Z"/>
+  </g>
+  <!-- pelo: tapa la nuca y casi toda la cabeza (la cara mira hacia las rodillas) -->
+  <path fill="#000" d="M428,420 C406,360 436,304 506,304 C562,304 596,334 594,372 C578,362 560,362 550,380 C542,398 532,428 520,452 C488,456 452,446 428,420 Z"/>
+  <!-- sombras marcadas: piso bajo la figura y hueco bajo el muslo -->
+  <path fill="#aaa" d="M260,770 C360,786 560,786 740,770 C700,792 520,796 400,794 C320,792 270,786 260,770 Z"/>
+  <path fill="#999" d="M572,560 C578,620 586,700 594,760 L420,760 C470,700 530,620 572,560 Z"/>
+  <path fill="none" stroke="#000" stroke-width="2" d="M200,764 L760,764"/>
+</svg>

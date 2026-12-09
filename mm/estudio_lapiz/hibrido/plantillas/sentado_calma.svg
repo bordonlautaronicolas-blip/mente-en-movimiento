@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <!-- MODO HÍBRIDO · plantilla de forma: "sentado en calma" (centrarse, respirar).
+       Capas de atrás hacia adelante: almohadón, torso, regazo, brazos, manos, cara.
+       Los brazos son trazos ABIERTOS con relleno blanco: el relleno tapa el hombro del torso
+       pero no se dibuja la línea axila-hombro (evita el aspecto de maniquí). -->
+  <g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- almohadón -->
+    <path d="M140,742 C140,700 760,700 760,742 C760,792 140,792 140,742 Z"/>
+    <!-- torso (abierto arriba, en el cuello) -->
+    <path d="M430,282 L430,318 C400,325 340,330 312,345 C310,400 352,470 352,520 C350,550 344,570 342,584 C400,592 500,592 558,584 C556,570 550,550 548,520 C548,470 590,400 588,345 C560,330 500,325 470,318 L470,282"/>
+    <!-- regazo: piernas cruzadas vistas de frente, rodillas abiertas -->
+    <path d="M346,574 C290,586 222,606 188,640 C160,668 172,706 214,716 C290,736 380,744 450,744 C520,744 610,736 686,716 C728,706 740,668 712,640 C678,606 610,586 554,574 Z"/>
+    <!-- canillas (detalle, quedan debajo de brazos y manos) -->
+    <path fill="none" stroke-width="2" d="M228,664 C276,678 340,690 420,690"/>
+    <path fill="none" stroke-width="2" d="M672,664 C624,678 560,690 480,690"/>
+    <!-- pies asomando bajo cada rodilla (abiertos hacia el regazo) -->
+    <path d="M592,714 C626,708 664,706 694,712 C716,718 716,740 694,742 C662,746 626,744 592,738"/>
+    <path d="M308,714 C274,708 236,706 206,712 C184,718 184,740 206,742 C238,746 274,744 308,738"/>
+    <!-- mano izquierda, palma abajo, debajo de la otra: sólo asoman las yemas bajo la muñeca derecha -->
+    <path d="M404,640 C430,640 470,646 500,654 C518,660 524,672 512,678 C494,684 460,684 420,676 Z"/>
+    <path fill="none" stroke-width="2" d="M518,669 C508,668 500,667 492,667"/>
+    <!-- brazos: hombro, codo afuera, antebrazo hacia el centro del regazo -->
+    <path d="M312,345 C292,362 278,410 274,460 C271,492 270,514 278,530 C288,546 302,554 318,560 C352,580 384,612 410,662 L420,624 C394,590 368,556 344,528 C330,516 326,500 328,482 C330,456 336,426 345,400"/>
+    <path d="M588,345 C608,362 622,410 626,460 C629,492 630,514 622,530 C612,546 598,554 582,560 C548,580 516,612 490,662 L480,624 C506,590 532,556 556,528 C570,516 574,500 572,482 C570,456 564,426 555,400"/>
+    <!-- mano derecha encima, palma abajo; trazo ABIERTO que continúa los bordes del antebrazo -->
+    <path d="M492,609 C482,620 470,626 452,628 C430,630 404,634 384,642 C370,648 366,660 376,665 C392,672 420,674 446,672 C466,671 480,668 490,662"/>
+    <path fill="none" stroke-width="2" d="M372,652 C382,651 394,650 406,650"/>
+    <path fill="none" stroke-width="2" d="M374,660 C386,660 398,659 410,658"/>
+    <path fill="none" stroke-width="2" d="M386,644 C394,642 404,641 414,641"/>
+    <!-- orejas y cara -->
+    <path d="M382,196 C366,192 360,210 363,222 C366,236 375,242 388,240 Z"/>
+    <path d="M518,196 C534,192 540,210 537,222 C534,236 525,242 512,240 Z"/>
+    <ellipse cx="450" cy="200" rx="70" ry="86"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+    <!-- clavícula / escote -->
+    <path d="M432,322 C442,338 458,338 468,322"/>
+    <!-- mangas -->
+    <path d="M276,436 C292,444 312,444 330,436"/>
+    <path d="M624,436 C608,444 588,444 570,436"/>
+    <!-- dedos de los pies -->
+    <path d="M688,716 C692,722 692,730 688,736"/>
+    <path d="M212,716 C208,722 208,730 212,736"/>
+    <!-- cara en calma -->
+    <path d="M405,216 Q418,224 431,217"/>
+    <path d="M469,217 Q482,224 495,216"/>
+    <path d="M452,226 L447,250 L456,253"/>
+    <path d="M437,268 Q450,276 463,268"/>
+  </g>
+  <!-- pelo -->
+  <path fill="#000" d="M379,224 C366,180 372,124 418,110 C440,103 462,103 484,110 C530,124 536,180 521,224 C516,196 510,172 498,155 C482,138 466,133 450,134 C433,134 416,138 402,155 C390,172 384,196 379,224 Z"/>
+  <!-- sombras marcadas: cuello y almohadón -->
+  <path fill="#aaa" d="M432,288 C442,296 458,296 468,288 L470,312 C458,318 442,318 430,312 Z"/>
+  <path fill="#aaa" d="M160,760 C300,782 600,782 740,760 C720,786 600,790 450,790 C300,790 180,786 160,760 Z"/>
+</svg>

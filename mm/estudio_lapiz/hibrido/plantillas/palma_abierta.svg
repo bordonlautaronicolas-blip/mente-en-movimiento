@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <!-- MODO HÍBRIDO · plantilla de forma: "palma abierta" (recibir, cuidar, explorar), con un brote en la mano.
+       Trazo 4 = línea principal · trazo 2 = detalle · relleno blanco = tapa lo de abajo · relleno gris = rayado -->
+  <g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antebrazo y mano, una sola forma (abierta a la izquierda: el borde del papel no se dibuja) -->
+    <path d="M30,532 C120,512 210,492 290,474 C320,470 345,474 362,478 C372,440 392,410 420,400 C434,396 444,408 437,421 C429,440 432,462 452,480 C500,486 548,490 592,492 C642,494 690,498 736,504 C758,506 760,524 742,527 C762,530 760,548 740,548 C756,553 750,568 728,566 C690,562 650,564 610,566 C580,568 560,570 540,572 C470,578 380,578 300,566 C220,580 130,604 50,624"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+    <!-- dedos (separaciones) y líneas de la palma -->
+    <path d="M600,512 C640,514 690,518 732,526"/>
+    <path d="M596,530 C636,532 686,538 730,545"/>
+    <path d="M592,548 C630,550 676,556 722,562"/>
+    <path d="M430,520 C470,506 520,504 560,512"/>
+    <path d="M450,548 C490,538 530,536 566,540"/>
+    <path d="M300,566 C312,540 340,516 372,500"/>
+  </g>
+  <!-- el brote que se cuida -->
+  <g fill="#fff" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="none" stroke-width="4" d="M567,512 C563,480 571,450 565,410"/>
+    <path stroke-width="3" d="M566,452 C535,452 507,440 493,420 C521,408 553,420 566,452 Z"/>
+    <path stroke-width="3" d="M566,422 C585,400 615,392 641,398 C633,424 603,436 566,422 Z"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round">
+    <path d="M567,450 C545,444 525,436 507,424"/>
+    <path d="M567,420 C591,410 611,404 631,402"/>
+    <!-- brillo -->
+    <path d="M600,330 L600,360"/><path d="M585,345 L615,345"/>
+    <path d="M410,350 L410,370"/><path d="M400,360 L420,360"/>
+  </g>
+  <!-- sombra marcada: el costado de abajo de la mano y el antebrazo -->
+  <path fill="#aaa" d="M310,566 C380,574 470,574 540,566 L540,572 C470,578 380,578 300,566 Z"/>
+</svg>
