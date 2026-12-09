@@ -1,0 +1,21 @@
+# Guion de locución de la prueba de video «Depresión» (20–30 s). Voseo rioplatense.
+# Estado: BORRADOR de ingeniería para la prueba de movimiento. REQUIERE DIRECCIÓN DE ARTE (ChatGPT)
+# y REVISIÓN CLÍNICA antes de cualquier uso público. La voz es una guía provisional (síntesis de Windows,
+# es-ES), no la locución final.
+titulo: "La depresión: un peso que se puede compartir"
+duracion_objetivo_s: 29
+fps: 24
+lineas:
+  - id: L1
+    texto: "La depresión no es solo estar triste."
+  - id: L2
+    texto: "A veces se siente como un perro enorme que se instala a tu lado."
+  - id: L3
+    texto: "Pesa. Quita energía, sueño y ganas, y hace que todo cueste más."
+  - id: L4
+    texto: "No es debilidad ni falta de voluntad. Es un problema de salud, y tiene tratamiento."
+  - id: L5
+    texto: "Hablarlo con alguien de confianza, o con un profesional, ayuda a repartir el peso."
+cierre:
+  titulo: "Pedir ayuda también es un paso."
+  nota: "Si estás en crisis o pensás en hacerte daño, buscá ayuda urgente en tu zona."
