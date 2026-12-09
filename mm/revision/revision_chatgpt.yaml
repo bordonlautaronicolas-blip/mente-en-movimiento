@@ -1,3 +1,7 @@
+# REVISIÓN ARTÍSTICA POR PIEZA — PRELIMINAR, no aprobación final.
+# Fuente: seis hojas de PR #21, comparación lámina/calco y 4 ampliaciones individuales.
+# 5 significa fidelidad observada, NO autorización para publicar ni rig listo.
+# Donde no hubo comparativa individual, revisar antes/después 1:1 tras corregir factura.
 # Revisión de los calcos de Mente en Movimiento (para ChatGPT).
 # Completá solo los campos vacíos. problemas: elegí de la lista fija; nota: una línea libre.
 # Escala de fidelidad respecto de la lámina: 1 = irreconocible · 3 = se entiende pero se ve distinto · 5 = igual con mejor factura.
@@ -6,366 +10,366 @@
 # prioridad: alta | media | baja  (alta = arreglar antes de usar en redes)
 piezas:
   aceptacion_frasco:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener la nube dentro del frasco, sin unir contorno de vidrio y lluvia.'
   adaptacion_camaleon:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Conservar silueta, cola espiral y texturas finas; revisar las zonas pequeñas del camaleón.'
   agotamiento_bateria:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener la carga naranja y borde negro separados, sin añadir símbolos.'
   aislamiento_jaula:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: alta
+    nota: 'Las barras ocupan demasiado peso frente a la figura; conservar jerarquía y espacio de encierro.'
   ansiedad_fabrica_futuros:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, textura_manchada, detalle_perdido]
+    prioridad: alta
+    nota: 'Comparación individual: engranajes, cabello y tarjetas pierden limpieza; restaurar contornos finos y color localizado.'
   ansiedad_trabajo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La radio debe acompañar al portátil, sin desplazar ni redibujar personaje.'
   apoyo_compartido:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar tres personas sosteniendo el mismo peso y manos legibles.'
   atencion_linterna:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [color_desviado]
+    prioridad: media
+    nota: 'Proteger forma del foco y límites del cono cromático de la fuente.'
   autocompasion_abrazo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener contacto natural de manos y corazón, sin dedos inventados.'
   autocompasion_taza:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Corazón y vapor deben ser los acentos principales, no ensuciar interior.'
   autocritica_corrector:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, detalle_perdido]
+    prioridad: alta
+    nota: 'Comparación individual: preservar escala, mano y lápiz, escalera y trazos del rostro; limpiar grano sobre las cruces.'
   autoestima_espejo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Separar con nitidez persona real y reflejo; no engrosar el marco hasta ocultar rasgos.'
   burnout_vela:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Separar llamas, mechas y cera fundida; conservar dos extremos encendidos.'
   cambio_escalones:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar tres escalones y plantas pequeñas como progreso discontinuo.'
   comparaciones_podio:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La lectura de escalas depende de las tres figuras y sus posiciones.'
   control_campana:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, detalle_perdido]
+    prioridad: media
+    nota: 'Mantener ligera la jaula/campana y distinguir el nudo central del sombreado.'
   costo_silencio_domo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La cúpula debe contener sin ocultar la postura retraída.'
   crecimiento_jardin:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Separar brotes y tierra, sin endurecer la línea orgánica.'
   dependencia_hilos:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, detalle_perdido]
+    prioridad: alta
+    nota: 'Desenredar técnicamente los hilos sin alterar sus trayectorias; manos y cuerdas deben seguir siendo legibles.'
   depresion_arrastrando_bola:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, textura_manchada]
+    prioridad: media
+    nota: 'En la comparación se pierde parte del rayado fino de la bola y el peso corporal; mantener como alternativa no canónica.'
   depresion_perro:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [textura_manchada]
+    prioridad: baja
+    nota: 'Perro recostado azul: variante histórica; no reemplaza el perro negro sentado canónico.'
   depresion_perro_gigante:
-    fidelidad:
+    fidelidad: 5
     problemas: []
-    prioridad:
-    nota: ''
+    prioridad: baja
+    nota: 'Máster individual: se reconocen hocico, orejas, persona retraída y rayado cruzado originales. Mantener el diseño intacto; no rehacer con fuente de baja resolución.'
   depresion_trabajo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: alta
+    nota: 'Proteger al personaje diminuto, el portátil y el contorno del perro; variante laboral, no canónica.'
   desconexion_automatico:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La llave en espalda es clave; conservar rostro y rigidez gestual.'
   duelo_habitacion:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La puerta vacía y el espacio negativo son el centro; no añadir objetos.'
   emociones_mascaras:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Versión canónica guía B: dos máscaras separadas, no hibridar con guía A; conservar expresiones contrapuestas.'
   esperanza_horizonte:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Respetar el paisaje suave y el sol bajo, sin saturación extra.'
   estereotipos:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener los dedos acusadores sin tapar la figura central.'
   estres_rocas:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar articulación espalda-piedras y sensación de peso.'
   evitacion_caparazon:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar estructura del refugio y silueta retraída, sin unir capas.'
   exigencias_cinta:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Piernas y flechas de la cinta deben conservar separación y lectura del movimiento.'
   exposicion_territorio:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar escalones, banderas y figura, sin prometer progresión perfecta.'
   falta_apoyo_orquesta:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: alta
+    nota: 'Muchos instrumentos juntos: preservar manos, baquetas, platillos y orientación de cada instrumento.'
   flexibilidad_lentes:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Las tres lentes son esenciales: conservar monturas distintas.'
   flexibilidad_plan:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar flechas del cuaderno y doble check, sin texto inventado.'
   habilidades_caja:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, textura_manchada]
+    prioridad: alta
+    nota: 'Las herramientas pequeñas se funden con la caja; separar contorno, relleno y herrajes.'
   incertidumbre_mapa:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Mantener líneas de trayecto, interrogantes y posición del personaje sin empastar el mapa.'
   indecision_laberinto:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Afinar paredes del laberinto y mantener despejada la figura de la entrada.'
   invisibilidad_mascara:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener la máscara sonriente separada del rostro.'
   limites_cerco:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar cerca, plantas y espacio de protección; no cerrar escena.'
   lo_que_no_se_ve:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [textura_manchada]
+    prioridad: media
+    nota: 'La silueta exterior debe contrastar con la persona interior; evitar unificar las sombras en un bloque.'
   lo_que_se_ve:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener batería y personaje con portátil; contraste con pieza interior.'
   mala_comunicacion_telefono:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Preservar las dos caras, las latas y la maraña central; eliminar ruido/posible residuo de texto.'
   miedo_sombra:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [textura_manchada]
+    prioridad: media
+    nota: 'Preservar el contraste de escala y la distancia entre figura pequeña y sombra grande.'
   mindfulness_asiento:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Figura sentada y radio deben mantener escala; los rayos no equivalen a cura.'
   obsesiones_disco:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar eje del disco y flechas de repetición, sin ruido extra.'
   panico_alarma:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener forma y color acotado de sirena; preservar silueta visible dentro de la campana.'
   pensamiento_catastrofico_hilo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_ruidosa, detalle_perdido]
+    prioridad: media
+    nota: 'Mantener la maraña sin convertir el volumen en una mancha opaca; preservar el hilo de salida.'
   pensamientos_intrusivos_radio:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La composición se reconoce en la hoja; vigilar calidad del contorno y reproducir la referencia sin simplificaciones.'
   perfeccionismo_cinta:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, detalle_perdido]
+    prioridad: media
+    nota: 'Conservar manos, piezas y marcas de la cinta; evitar manchas sobre la cara.'
   prejuicios_campana:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar transparencia de campana y figura reducida.'
   preocupacion_nube:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Mantener nube sobre persona, no alterar cantidad de lluvia como diagnóstico.'
   presion_megafono:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'El megáfono y rayos de sonido deben quedar claramente separados.'
   proceso_altibajos:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Ruta con dos colinas y banderas, sin convertirla en línea de éxito perfecta.'
   procrastinacion_reloj:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Respetar deformación y números mínimos del reloj.'
   psicoeducacion_linterna:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Cono luminoso y mecanismo dentro deben ser legibles.'
   recuperacion_brote:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [color_desviado]
+    prioridad: baja
+    nota: 'Respetar verdes y amarillos de la hoja sin recolor automático.'
   registro_reflexion:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Conservar espiral, casillas y lápiz; líneas internas delicadas para no perderlas en miniatura.'
   regulacion_brujula:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: baja
+    nota: 'Brújula legible; conservar orientación de aguja y acentos de la lámina.'
   regulacion_termostato:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar puntero y símbolos de temperatura, no asignar color a diagnóstico.'
   resiliencia_maceta:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'La grieta y brote deben permanecer ambos visibles.'
   rumiacion_pelicula:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [linea_gruesa, detalle_perdido, textura_manchada]
+    prioridad: alta
+    nota: 'Comparación individual: cinta con contornos gruesos, sombras internas residuales y siluetas pequeñas menos legibles; prioridad alta.'
   sobrecarga_emocional_ola:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Cuidar el equilibrio entre tamaño de la ola y persona retraída.'
   sobrecarga_mochila:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: media
+    nota: 'Separar papeles y costuras de mochila, preservar tamaño relativo del personaje.'
   terapia_mapa:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [detalle_perdido, linea_gruesa]
+    prioridad: alta
+    nota: 'Caras, manos, mapa compartido y líneas de ruta necesitan precisión; foco prioritario para narrativa de tratamiento.'
   toc_sello:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar mano, sello, checks y mirada del observador; no transformar el contenido en una instrucción clínica.'
   tolerancia_incertidumbre_diente:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Las semillas deben leerse individuales sin engrosar el trazo.'
   tratamiento_integral:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [detalle_perdido]
+    prioridad: media
+    nota: 'Separar visualmente caja, frasco, planta y herramientas; revisar detalles pequeños a 9:16.'
   trauma_ventana:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 3
+    problemas: [color_desviado, detalle_perdido]
+    prioridad: alta
+    nota: 'Comparación individual: cielo, árbol y ventana pierden contraste cromático y detalles; preservar marco y motivo.'
   tristeza_nube:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Preservar nube, rostro y gotas aisladas, sin sombrado excesivo.'
   tristeza_trabajo:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: media
+    nota: 'Nube, lluvia y figura frente a portátil deben permanecer coherentes.'
   valores_brujula:
-    fidelidad:
-    problemas: []
-    prioridad:
-    nota: ''
+    fidelidad: 4
+    problemas: [linea_gruesa]
+    prioridad: baja
+    nota: 'Pariente de regulación/orientación; mantener como variante con ID propio y no duplicar arbitrariamente.'
 decisiones:
-  depresion_canonica: ''        # perro_gigante | arrastrando_bola
-  emociones_mascaras: ''        # guia_B (actual) | guia_A (máscaras delante de un rostro)
-  paleta_por_defecto: ''        # laminas | kiron
+  depresion_canonica: perro_gigante        # perro_gigante | arrastrando_bola
+  emociones_mascaras: guia_B        # guia_B (actual) | guia_A (máscaras delante de un rostro)
+  paleta_por_defecto: laminas        # laminas | kiron
