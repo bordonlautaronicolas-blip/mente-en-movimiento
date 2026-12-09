@@ -1,0 +1,969 @@
+nota: 'Inventario de lo que EXISTE. No es una selección: ninguna pieza está autorizada como fuente de reconstrucción hasta
+  que dirección de arte (ChatGPT) la elija y la persona responsable la apruebe. Los PNG completos están en el estudio local
+  (ted-style), no en el repo (en_repo: false); se suben solo los que se elijan.'
+total: 92
+recursos:
+- id: rostros/aburrimiento
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/aburrimiento.png
+  px:
+  - 900
+  - 1000
+  sha256: f6291b0be67169febf08dd92f39e00176f8f7fd0dad80f206c2b58655e1ec49e
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/aburrimiento.jpg
+  en_repo: false
+  peinado: rodete
+- id: rostros/agobio
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/agobio.png
+  px:
+  - 900
+  - 1000
+  sha256: 669ab69e9d136507c046e02801c5a231d3a17ad8ee67f8a99555426656cb5e47
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/agobio.jpg
+  en_repo: false
+  peinado: rodete
+- id: rostros/alegria
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/alegria.png
+  px:
+  - 900
+  - 1000
+  sha256: 899d5ed05c3a2cd4d1d92315ef1de3b803266bd223faaedb9c90e314f815a3d7
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/alegria.jpg
+  en_repo: false
+  peinado: largo
+- id: rostros/alivio
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/alivio.png
+  px:
+  - 900
+  - 1000
+  sha256: 72b62970f61ddd67c769cc82a8b33adb0b2d545762752cfbddad9675cece707a
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/alivio.jpg
+  en_repo: false
+  peinado: desordenado
+- id: rostros/ansiedad
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/ansiedad.png
+  px:
+  - 900
+  - 1000
+  sha256: 6c93b4fac52afb36d8c65a5e79b68995da80bdadd25fdca2e918f94d37deec6b
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/ansiedad.jpg
+  en_repo: false
+  peinado: rizado
+- id: rostros/calma
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/calma.png
+  px:
+  - 900
+  - 1000
+  sha256: 55ed224b6e84fe905231a907dfe01b45a7a0fe6d1cd72aa4a15a88fe08290bcf
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/calma.jpg
+  en_repo: false
+  peinado: corto
+- id: rostros/cansancio
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/cansancio.png
+  px:
+  - 900
+  - 1000
+  sha256: 687766bafa224409ddbc7aa48da22315419998bddf3da0f3f7bbfb84189c458f
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/cansancio.jpg
+  en_repo: false
+  peinado: desordenado
+- id: rostros/confianza
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/confianza.png
+  px:
+  - 900
+  - 1000
+  sha256: bd75cb8bdc0d499707bcb3089a1f2ea84a8b499accb66fe0d6c83ab2f2b76416
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/confianza.jpg
+  en_repo: false
+  peinado: corto
+- id: rostros/confusion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/confusion.png
+  px:
+  - 900
+  - 1000
+  sha256: 4167fa4c6f7bb39529e8e64cd52196e9336df352ec7ad9c7458122ebf69721af
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/confusion.jpg
+  en_repo: false
+  peinado: largo
+- id: rostros/culpa
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/culpa.png
+  px:
+  - 900
+  - 1000
+  sha256: 7e34d6357f36dcf5f2c60df93d706c544550bd85fdd2f5df00ad41abf86d724c
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/culpa.jpg
+  en_repo: false
+  peinado: corto
+- id: rostros/curiosidad
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/curiosidad.png
+  px:
+  - 900
+  - 1000
+  sha256: 064d288dad614615bceabc1eb760ae3addc83c8a296a272d79a3d599aee6908f
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/curiosidad.jpg
+  en_repo: false
+  peinado: rodete
+- id: rostros/desconexion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/desconexion.png
+  px:
+  - 900
+  - 1000
+  sha256: 97ce5b6fdd608a332148d91092eee9aaf361ef425039b0bf091c02a596178acb
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/desconexion.jpg
+  en_repo: false
+  peinado: desordenado
+- id: rostros/determinacion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/determinacion.png
+  px:
+  - 900
+  - 1000
+  sha256: 38c442e62ff2e024b64e24f5c7c888423e331ba3b7060e960de98b7077e5fc68
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/determinacion.jpg
+  en_repo: false
+  peinado: corto
+- id: rostros/enojo
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/enojo.png
+  px:
+  - 900
+  - 1000
+  sha256: 5f3b5bab46a24c368724e6377c86d9e4ef6a7c52022aca734c9e5af7140f92cc
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/enojo.jpg
+  en_repo: false
+  peinado: rizado
+- id: rostros/esperanza
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/esperanza.png
+  px:
+  - 900
+  - 1000
+  sha256: 051334b2947946222b5f4eead32158fd67c27140acefc1633fae16504b723ee5
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/esperanza.jpg
+  en_repo: false
+  peinado: ninguno
+- id: rostros/exhalacion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/exhalacion.png
+  px:
+  - 900
+  - 1000
+  sha256: 871053ebb1ecf0beada832d8295d562e869203431c488b3cf855b80ffba94e4b
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/exhalacion.jpg
+  en_repo: false
+  peinado: largo
+- id: rostros/frustracion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/frustracion.png
+  px:
+  - 900
+  - 1000
+  sha256: e40320ebbf17ac04a4ca085ea2f61d92d256c15e83ea5abfddfad9c65f1183ff
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/frustracion.jpg
+  en_repo: false
+  peinado: ninguno
+- id: rostros/gratitud
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/gratitud.png
+  px:
+  - 900
+  - 1000
+  sha256: 4c0c8cb3aa3127af7b42430f655753a2ba4a54108fad9d7f5fe44a3a022620ef
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/gratitud.jpg
+  en_repo: false
+  peinado: rizado
+- id: rostros/miedo
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/miedo.png
+  px:
+  - 900
+  - 1000
+  sha256: 105d6e87ca5d67589ca76ae9474170b49078176e569f8315a9b495db11a42f0c
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/miedo.jpg
+  en_repo: false
+  peinado: ninguno
+- id: rostros/nostalgia
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/nostalgia.png
+  px:
+  - 900
+  - 1000
+  sha256: b61b6f4b1cb6078ab638cf8e672a94b789dfb8bcca4050f9c7dce73f434e09c3
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/nostalgia.jpg
+  en_repo: false
+  peinado: rizado
+- id: rostros/preocupacion
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/preocupacion.png
+  px:
+  - 900
+  - 1000
+  sha256: 1a569576e18035d3cac5cd46ee2f37dc28ca854add8b7bca401aaa2a2b458f73
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/preocupacion.jpg
+  en_repo: false
+  peinado: corto
+- id: rostros/serenidad
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/serenidad.png
+  px:
+  - 900
+  - 1000
+  sha256: cff72f01e8ecd5a7d9438ca918a7b7956d1c1e78ff28eace08dc116fc8f387d8
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/serenidad.jpg
+  en_repo: false
+  peinado: rodete
+- id: rostros/soledad
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/soledad.png
+  px:
+  - 900
+  - 1000
+  sha256: 65d418115ac3938127e0894bc316b8ba18a7c0ad8b96c6de482857fdbec87748
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/soledad.jpg
+  en_repo: false
+  peinado: largo
+- id: rostros/sorpresa
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/sorpresa.png
+  px:
+  - 900
+  - 1000
+  sha256: 3171dde55448a3ff28889255dd908ed87bd2253c4fdd5b97415df33020e29970
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/sorpresa.jpg
+  en_repo: false
+  peinado: desordenado
+- id: rostros/sueno
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/sueno.png
+  px:
+  - 900
+  - 1000
+  sha256: bcbe99b70acf9138030325b31d1aeb064ac0898a6b2320f17dbdd6e6cdb72aec
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/sueno.jpg
+  en_repo: false
+  peinado: largo
+- id: rostros/tristeza
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/tristeza.png
+  px:
+  - 900
+  - 1000
+  sha256: 62dd97ba678b7ab51cb406f558a0239d2caa01cfca9be38876baf6ff71d05f49
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/tristeza.jpg
+  en_repo: false
+  peinado: desordenado
+- id: rostros/verguenza
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/verguenza.png
+  px:
+  - 900
+  - 1000
+  sha256: c49eaf34e1b10a4b6f0347be6be54701d1b1e0a6225e2b582460cf9d3a574f9f
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/verguenza.jpg
+  en_repo: false
+  peinado: rodete
+- id: rostros/vulnerabilidad
+  grupo: rostros
+  ruta_estudio: estudio_lapiz/universo/rostros/vulnerabilidad.png
+  px:
+  - 900
+  - 1000
+  sha256: 020b999e3a853592802c75b37fd9ea9d4dea50cdf5b9fafff877bf0be1f4d481
+  generador: universo.py hacer_rostros → serie_salud.rostro_frente (28 expresiones)
+  miniatura: miniaturas/rostros/vulnerabilidad.jpg
+  en_repo: false
+  peinado: ninguno
+- id: peinados/corto
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/corto.png
+  px:
+  - 900
+  - 1000
+  sha256: f747c4d0b7a91ce062da5021aacbba30357c81938419b9c9846885dac9e0a87e
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/corto.jpg
+  en_repo: false
+- id: peinados/desordenado
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/desordenado.png
+  px:
+  - 900
+  - 1000
+  sha256: 740367da9b48f06f356852fe65090c0a97b7ab888edd8caaffd1ea953b16b5fa
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/desordenado.jpg
+  en_repo: false
+- id: peinados/largo
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/largo.png
+  px:
+  - 900
+  - 1000
+  sha256: 8fa5653a5577bf868fefd9c9692c61fa4e9937095baa1c38e67fb9e7588b6ede
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/largo.jpg
+  en_repo: false
+- id: peinados/ninguno
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/ninguno.png
+  px:
+  - 900
+  - 1000
+  sha256: df47c945b8f2147a99e763729acb9a23edf5ee071b4111970650796ae66dcf53
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/ninguno.jpg
+  en_repo: false
+- id: peinados/rizado
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/rizado.png
+  px:
+  - 900
+  - 1000
+  sha256: 790e6b4af11b4a0bab046cbd5586143056c8b4b52a8a65cb6bb0238be1307e70
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/rizado.jpg
+  en_repo: false
+- id: peinados/rodete
+  grupo: peinados
+  ruta_estudio: estudio_lapiz/universo/peinados/rodete.png
+  px:
+  - 900
+  - 1000
+  sha256: 7c8960d8c2b5ef9c7535070168fe3d0eed2b4e2ee6529e05c0bb304c98b82836
+  generador: universo.py hacer_peinados → rostro_frente('serenidad', peinado)
+  miniatura: miniaturas/peinados/rodete.jpg
+  en_repo: false
+- id: cuerpos/autoabrazo
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/autoabrazo.png
+  px:
+  - 758
+  - 1200
+  sha256: e2006185252ccc84fc3026ec2041550da7be8f94fcb6d48e994970b0ab892633
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/autoabrazo.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/autoabrazo.svg
+- id: cuerpos/brazos_abiertos
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/brazos_abiertos.png
+  px:
+  - 807
+  - 1200
+  sha256: fe7ad72dcab90eddb1da599cfd0c5b7d281612b6782386a6c41c0c0f5fdaf137
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/brazos_abiertos.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/brazos_abiertos.svg
+- id: cuerpos/de_pie_ansioso
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/de_pie_ansioso.png
+  px:
+  - 540
+  - 1200
+  sha256: 38d18059f07396282b38621a39f685e021b10b3cc0380bd87c2865dd6ca56f9c
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/de_pie_ansioso.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/de_pie_ansioso.svg
+- id: cuerpos/manos_pecho
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/manos_pecho.png
+  px:
+  - 826
+  - 1200
+  sha256: 2b011d52f5995763ddcaaf6347c5ff0f75cee875e0242e036bc167aad951104c
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/manos_pecho.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/manos_pecho.svg
+- id: cuerpos/palma_abierta
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/palma_abierta.png
+  px:
+  - 1200
+  - 585
+  sha256: 5ea73799a87ba11f59b35e3d2c9bdd011cc033990640dd5d8aec279d927492ac
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/palma_abierta.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/palma_abierta.svg
+- id: cuerpos/perro_depresion
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/perro_depresion.png
+  px:
+  - 1200
+  - 1032
+  sha256: 295ea519448fd466aa1d579233ea5c65c09deadb447875ee4e8941e743803961
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/perro_depresion.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/perro_depresion.svg
+- id: cuerpos/retraido
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/retraido.png
+  px:
+  - 1130
+  - 1200
+  sha256: d45c4bf59734f7d385a80185ce2dd84b2d824fa3de41f20e6875c83294218cee
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/retraido.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/retraido.svg
+- id: cuerpos/sentado_calma
+  grupo: cuerpos
+  ruta_estudio: estudio_lapiz/universo/cuerpos/sentado_calma.png
+  px:
+  - 1101
+  - 1200
+  sha256: df9881cb966f70592590facec85650227b3e67e1bfd9bb93d76dba8a49eb8c94
+  generador: universo.py hacer_cuerpos → hibrido.renderizar(plantilla SVG, 1200 px)
+  miniatura: miniaturas/cuerpos/sentado_calma.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/sentado_calma.svg
+- id: gestos/auriculares_escuchar
+  grupo: gestos
+  ruta_estudio: estudio_lapiz/universo/gestos/auriculares_escuchar.png
+  px:
+  - 900
+  - 1000
+  sha256: 778fdc15917112555c37100371ce599dc13990dfa71e7e166d93807e9633b2a7
+  generador: universo.py hacer_gestos → elementos.GESTOS
+  miniatura: miniaturas/gestos/auriculares_escuchar.jpg
+  en_repo: false
+- id: gestos/cabeza_inclinada
+  grupo: gestos
+  ruta_estudio: estudio_lapiz/universo/gestos/cabeza_inclinada.png
+  px:
+  - 900
+  - 1000
+  sha256: 9ca970e537b50fff707f565537dffc9bb4b87ed415d234eaea14d1b49b86c2bd
+  generador: universo.py hacer_gestos → elementos.GESTOS
+  miniatura: miniaturas/gestos/cabeza_inclinada.jpg
+  en_repo: false
+- id: gestos/hombros_tensos
+  grupo: gestos
+  ruta_estudio: estudio_lapiz/universo/gestos/hombros_tensos.png
+  px:
+  - 900
+  - 1000
+  sha256: 778b3a06ccc9882f864c5acd7ce114a5ff798d096ffd33b2d390f22b270f7092
+  generador: universo.py hacer_gestos → elementos.GESTOS
+  miniatura: miniaturas/gestos/hombros_tensos.jpg
+  en_repo: false
+- id: elementos/ancla
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/ancla.png
+  px:
+  - 900
+  - 900
+  sha256: ef19495ed4e30f6e99851f9fb65f37f59ce0fe3aba8ef70d47dcad7c4e59462b
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/ancla.jpg
+  en_repo: false
+- id: elementos/bateria
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/bateria.png
+  px:
+  - 900
+  - 900
+  sha256: ab866c109c33961b3b52fa96f1ec6eb55576b47af2c20bb032055aa518adb298
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/bateria.jpg
+  en_repo: false
+- id: elementos/bombilla
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/bombilla.png
+  px:
+  - 900
+  - 900
+  sha256: 057d7880d44631a6363f8c31c93e8452fbf2c7f3d240f662e80e9d552ba8e4f6
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/bombilla.jpg
+  en_repo: false
+- id: elementos/brujula
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/brujula.png
+  px:
+  - 900
+  - 900
+  sha256: a154f1d23c8fe085d9a4f4ca9bae2f4f9fdd3b65e5206474416048f6ef71055b
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/brujula.jpg
+  en_repo: false
+- id: elementos/bucle
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/bucle.png
+  px:
+  - 900
+  - 900
+  sha256: e51e1bb9da50b3022557cf9cc46641c55bdd796e62255648e9cbd01cc50b5d19
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/bucle.jpg
+  en_repo: false
+- id: elementos/cabeza_abierta
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/cabeza_abierta.png
+  px:
+  - 900
+  - 1000
+  sha256: 0db91443388dc58ba7cc39ed597bd459b31ad23d29afcc73893aa4cc3b75ef11
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/cabeza_abierta.jpg
+  en_repo: false
+- id: elementos/celular
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/celular.png
+  px:
+  - 900
+  - 900
+  sha256: 4e81702a9a46b44f1955c592b457dcbf8a858e6bf56a91e83dc7df79ce7d8312
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/celular.jpg
+  en_repo: false
+- id: elementos/cielo_clima
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/cielo_clima.png
+  px:
+  - 900
+  - 900
+  sha256: ffbd6e12e0689069e585722a8ebf84cd7542e9305984d3eb4708f1ef54bcd805
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/cielo_clima.jpg
+  en_repo: false
+- id: elementos/corazon_curita
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/corazon_curita.png
+  px:
+  - 900
+  - 900
+  sha256: c0e4843e32a8a85e3a3ec694b1135279555e4e7324ba7eb27000506c6a81adc6
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/corazon_curita.jpg
+  en_repo: false
+- id: elementos/corriente_ojos
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/corriente_ojos.png
+  px:
+  - 1000
+  - 800
+  sha256: 76b243b0f1b81a1e4310169d462c4bd029e7244fc5ebdf512375fd6ded251cb2
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/corriente_ojos.jpg
+  en_repo: false
+- id: elementos/escalera
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/escalera.png
+  px:
+  - 900
+  - 900
+  sha256: f1b217a93c6fc4e88cc69c5ceaeb3b8368dba4fa6e1761d1ca901baf2f763c4e
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/escalera.jpg
+  en_repo: false
+- id: elementos/espejo
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/espejo.png
+  px:
+  - 900
+  - 900
+  sha256: 80eb6d80b856566af7bd58677a7c083360c183db46ebfed611a62d83d2e9c595
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/espejo.jpg
+  en_repo: false
+- id: elementos/globo
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/globo.png
+  px:
+  - 900
+  - 900
+  sha256: bb162092cbdd72655c0ef61ae5cc5870239386fdee3c22e86d1837caab8ba3b5
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/globo.jpg
+  en_repo: false
+- id: elementos/hojas_arroyo
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/hojas_arroyo.png
+  px:
+  - 1000
+  - 800
+  sha256: 7a9ea1cc8807694dbf73370753e993764219e4dc4bb39f8849515d542ce49a91
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/hojas_arroyo.jpg
+  en_repo: false
+- id: elementos/jaula_abierta
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/jaula_abierta.png
+  px:
+  - 900
+  - 900
+  sha256: 7943ef1cb855ea58b614f7cdc0aaecc0e174cc4e2560274237a102bb8e4411f7
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/jaula_abierta.jpg
+  en_repo: false
+- id: elementos/lupa
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/lupa.png
+  px:
+  - 900
+  - 900
+  sha256: 9b761173815c360466f32108268737a544a8b9be3293357910196b97e7fe5fa1
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/lupa.jpg
+  en_repo: false
+- id: elementos/mascara
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/mascara.png
+  px:
+  - 900
+  - 900
+  sha256: 3bc2aa0135b57b107e2fcc391ec658993875f315f1291e918bde96096a8108b0
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/mascara.jpg
+  en_repo: false
+- id: elementos/mochila
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/mochila.png
+  px:
+  - 900
+  - 900
+  sha256: a8ea6e84aec6574a5e881193e407fa6b662a968b6c3425c60a21f3d8f9adc311
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/mochila.jpg
+  en_repo: false
+- id: elementos/montana
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/montana.png
+  px:
+  - 900
+  - 900
+  sha256: 140f8839133e3cacef9733ebcfa0dd8f136f6da6b7a1340635c60f0e097a1679
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/montana.jpg
+  en_repo: false
+- id: elementos/nube_lluvia
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/nube_lluvia.png
+  px:
+  - 900
+  - 900
+  sha256: e013dbf7570007a4a8fccfcaa86f1f92a11555190bfe4637756245e691f94ccc
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/nube_lluvia.jpg
+  en_repo: false
+- id: elementos/ola
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/ola.png
+  px:
+  - 900
+  - 900
+  sha256: 5b77d828d73f0dcd65f90bbf973edb2d391255dea334afb6e8e289d12c6b3e58
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/ola.jpg
+  en_repo: false
+- id: elementos/ovillo
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/ovillo.png
+  px:
+  - 900
+  - 900
+  sha256: 2d1b84324573a14a69f3723f95eb2d43157e6bc8bc56ee2aed9f5bd9e4204a83
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/ovillo.jpg
+  en_repo: false
+- id: elementos/planta
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/planta.png
+  px:
+  - 900
+  - 900
+  sha256: 72f5004d5a7db338397e67f12025c03c66c54f17d2d52944998f8b1650bf0af7
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/planta.jpg
+  en_repo: false
+- id: elementos/puerta
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/puerta.png
+  px:
+  - 900
+  - 900
+  sha256: d23d7ebae10f76f62ae63b86aa7b4bdc0047c26dcc603d74021f637ad99625f9
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/puerta.jpg
+  en_repo: false
+- id: elementos/radio
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/radio.png
+  px:
+  - 900
+  - 800
+  sha256: 4a19615c5803659d4af599d337187fe155967063b3673ca5a65b80f991e87d1b
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/radio.jpg
+  en_repo: false
+- id: elementos/reloj_arena
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/reloj_arena.png
+  px:
+  - 900
+  - 900
+  sha256: 1646e246fb0920d8c69832008a9494d5c134053afcdbc18b016244301896efa9
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/reloj_arena.jpg
+  en_repo: false
+- id: elementos/rostro_nube
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/rostro_nube.png
+  px:
+  - 900
+  - 1000
+  sha256: 6fc53222917b4d234afc411ac9beac28a5ac23b5a2185140cca11aada8b48efb
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/rostro_nube.jpg
+  en_repo: false
+- id: elementos/sol_nube
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/sol_nube.png
+  px:
+  - 900
+  - 900
+  sha256: 26e0060d4f43923eb614013deb70e0a3a42893b67636ad1b4bb707ebbc0f2a5a
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/sol_nube.jpg
+  en_repo: false
+- id: elementos/taza
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/taza.png
+  px:
+  - 900
+  - 900
+  sha256: 06ad140ade6c28241dfafe47a0e5be346de91d2e7fe83c4a5d6fe3299661d09d
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/taza.jpg
+  en_repo: false
+- id: elementos/taza_libro
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/taza_libro.png
+  px:
+  - 900
+  - 900
+  sha256: 6f549ee8f8652d65f3a093c7d10bf421e426499086abd8ae376190c9db079186
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/taza_libro.jpg
+  en_repo: false
+- id: elementos/vela
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/vela.png
+  px:
+  - 900
+  - 900
+  sha256: dfe579455ffb2eddc5bc17f0d7e8d072ce0b80b7aa2154c165d326dbd2acac44
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/vela.jpg
+  en_repo: false
+- id: elementos/ventana
+  grupo: elementos
+  ruta_estudio: estudio_lapiz/universo/elementos/ventana.png
+  px:
+  - 900
+  - 900
+  sha256: d62a520ee3607066aba8fc407dcaa5b5dbeb3a1cd59242a866b3f431ec8623ac
+  generador: universo.py hacer_elementos → elementos.CATALOGO
+  miniatura: miniaturas/elementos/ventana.jpg
+  en_repo: false
+- id: cerebros/cerebro_cupula
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_cupula.png
+  px:
+  - 900
+  - 900
+  sha256: f7ab8e25da79ed971c674baac69987e39e067f42dd9c2d848fa91a38a554654e
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_cupula.jpg
+  en_repo: false
+- id: cerebros/cerebro_hilo
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_hilo.png
+  px:
+  - 1100
+  - 900
+  sha256: 75ec7d2cae9c2a5b8c32ac54af2eecfee9f7d032642fb124e4ea8d8390dc63a6
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_hilo.jpg
+  en_repo: false
+- id: cerebros/cerebro_idea
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_idea.png
+  px:
+  - 900
+  - 900
+  sha256: 68f08bdb0fd01821881c49423a4ed785b85376a2137544bccdfc5634f2001fea
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_idea.jpg
+  en_repo: false
+- id: cerebros/cerebro_lateral
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_lateral.png
+  px:
+  - 900
+  - 760
+  sha256: cbb6551ab7ebf33fb2a588fb1485310133051436f37f5e7289a2ed1d79db073e
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_lateral.jpg
+  en_repo: false
+- id: cerebros/cerebro_planta
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_planta.png
+  px:
+  - 900
+  - 900
+  sha256: 7029c3f9c64dbf11573bbfb9bc4e2c61685c3bfea053120b4174ed34c22730d8
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_planta.jpg
+  en_repo: false
+- id: cerebros/cerebro_superior
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_superior.png
+  px:
+  - 900
+  - 900
+  sha256: a43e3dbfe59d3a258ef5b50d978408bdf2a56facdf3607326926380438139a0f
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_superior.jpg
+  en_repo: false
+- id: cerebros/cerebro_tormenta
+  grupo: cerebros
+  ruta_estudio: estudio_lapiz/universo/cerebros/cerebro_tormenta.png
+  px:
+  - 900
+  - 900
+  sha256: ca2c0cf755270f8280281c1717016dca340dba473eb21b87e11fe2b528380546
+  generador: universo.py hacer_cerebros → elementos.CEREBROS
+  miniatura: miniaturas/cerebros/cerebro_tormenta.jpg
+  en_repo: false
+- id: hibrido_salida/autoabrazo
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/autoabrazo.png
+  px:
+  - 758
+  - 1200
+  sha256: b51d07900167914e163e91c86a94b0cbfee48a8edb50abc574fffd7d31fcbd7a
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/autoabrazo.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/autoabrazo.svg
+- id: hibrido_salida/brazos_abiertos
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/brazos_abiertos.png
+  px:
+  - 807
+  - 1200
+  sha256: 2de825a41108e7141a37fb430f644773821d49d795c8a2323cdbb3fec9e69980
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/brazos_abiertos.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/brazos_abiertos.svg
+- id: hibrido_salida/de_pie_ansioso
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/de_pie_ansioso.png
+  px:
+  - 540
+  - 1200
+  sha256: bd5cae56834b50019b043f159bbab81bf40cac2f0e4e090c670ac5ca546b6c4e
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/de_pie_ansioso.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/de_pie_ansioso.svg
+- id: hibrido_salida/manos_pecho
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/manos_pecho.png
+  px:
+  - 826
+  - 1200
+  sha256: 2b011d52f5995763ddcaaf6347c5ff0f75cee875e0242e036bc167aad951104c
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/manos_pecho.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/manos_pecho.svg
+- id: hibrido_salida/palma_abierta
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/palma_abierta.png
+  px:
+  - 1200
+  - 585
+  sha256: 665b3bb621ea6a3176a9631872de52fd894bd628e97015c9f705609f4b9ed388
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/palma_abierta.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/palma_abierta.svg
+- id: hibrido_salida/perro_depresion
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/perro_depresion.png
+  px:
+  - 1200
+  - 1032
+  sha256: 8d6d3fb1c5844c0d8eb9616a6d269deb3d44f3143c4c6140f9aaa93e901aa5c7
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/perro_depresion.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/perro_depresion.svg
+- id: hibrido_salida/retraido
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/retraido.png
+  px:
+  - 1130
+  - 1200
+  sha256: 5d2d5590033fcc9a696f3f64be3b6d38597feba8e46512feed0634a3a4ed7ef8
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/retraido.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/retraido.svg
+- id: hibrido_salida/sentado_calma
+  grupo: hibrido_salida
+  ruta_estudio: estudio_lapiz/hibrido/salida/sentado_calma.png
+  px:
+  - 1101
+  - 1200
+  sha256: 896a9b9e9d079b56e99effdb47b4ae258b24022912c252772c37038790a5ce4e
+  generador: hibrido.py → render de las plantillas SVG (otra semilla y tamaño que cuerpos/)
+  miniatura: miniaturas/hibrido_salida/sentado_calma.jpg
+  en_repo: false
+  plantilla_svg_en_repo: mm/estudio_lapiz/hibrido/plantillas/sentado_calma.svg

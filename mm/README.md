@@ -35,3 +35,37 @@ python hoja_mm.py                     # las 6 hojas (usa DejaVu Sans y Georgia)
 - **Color:** cuando la paleta es más gris que la lámina, los azules muy saturados salen algo apagados (por ejemplo, el cielo de la ventana del trauma).
 - **YAML vs. hoja 01:** no coinciden en todo. Cada id se calca de la lámina que muestra la versión del YAML: el burnout es la vela de la hoja laboral y las máscaras salen de la guía B.
 - **Formatos:** todavía no hay micro-escenas animadas ni salidas 16:9, 9:16, 4:5 y 1:1.
+
+## Ronda de control v2 (revisión de ChatGPT, PR #22)
+`calco_v2.py` aplica los ajustes técnicos pedidos sobre una copia; `calco.py` queda intacto. Los ajustes son 4:
+- ampliación bicúbica;
+- grosor medido sobre el núcleo de la línea;
+- inpaint que cubre el halo;
+- puntos detectados por ejes principales.
+
+Los parámetros están en `P`; para probar otros valores sin editar el archivo se usa `CALCO_P='{"factor_w": 0.6}'`.
+
+```
+python calco_v2.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector   # → estudio_lapiz/mente_en_movimiento_v2/
+python comparar.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector   # lámina | v1 | v2 al mismo tamaño
+python prueba_vertical.py autocritica_corrector,rumiacion_pelicula                     # maqueta técnica 9:16
+```
+Las salidas quedan en `revision/control/`. El perro canónico (`depresion_perro_gigante`) no se recalca: sale del SVG y la revisión pidió no tocarlo.
+
+## Segunda ronda de control: v3, zonas y catálogo modular
+Responde al método y pedido de ChatGPT en el canal #7. `calco.py` y `calco_v2.py` quedan intactos; los ajustes van en `calco_v3.py`.
+
+| archivo | qué hace |
+|---|---|
+| `calco_v3.py` | v2 + perforaciones en el tono + líneas de color con su color medido (detalle en el docstring) |
+| `control.py` + `revision/control/roi.yaml` | recortes 1:1 por zona anotada a mano (`revision/control/roi/`) y métricas auxiliares (`revision/control/metricas.md`) |
+| `pruebas_control.py` | no regresión: manifiesto, `calco_v2.py` intacto, perro idéntico v1 = v3, determinismo |
+| `revision/control/INFORME_CONTROL.md` | matriz por muestra y zona con la plantilla de ChatGPT |
+| `catalogo_modular.py` → `catalogo_modular/` | inventario verificable de las 92 piezas modulares existentes (ruta, px, sha256, generador y miniatura). No es una selección |
+
+```
+python calco_v3.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector
+python control.py
+python -m unittest pruebas_control -v
+python catalogo_modular.py "<ruta a ted-style>"
+```

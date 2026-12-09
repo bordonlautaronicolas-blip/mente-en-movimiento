@@ -1,0 +1,19 @@
+# Zonas críticas anotadas A MANO (no por segmentación automática), en px del calco de 900 de ancho.
+# La lámina se amplía con bicúbica a ese mismo ancho. Etiquetas según el método de ChatGPT (canal #7):
+# contorno, facial, manos, textura/rayado, color, fondo, huecos.
+ansiedad_fabrica_futuros:
+  pelo:          {caja: [180, 520, 460, 780], etiqueta: textura/rayado}
+  engranajes:    {caja: [300, 80, 720, 330], etiqueta: huecos}
+  tarjetas:      {caja: [40, 380, 880, 600], etiqueta: color}
+  rostro:        {caja: [330, 600, 640, 820], etiqueta: facial}
+rumiacion_pelicula:
+  perforaciones: {caja: [420, 150, 760, 330], etiqueta: huecos}
+  carretes:      {caja: [60, 80, 400, 330], etiqueta: huecos}
+  rostro:        {caja: [130, 520, 380, 720], etiqueta: facial}
+  mano_pelo:     {caja: [80, 500, 300, 800], etiqueta: manos}
+autocritica_corrector:
+  lapiz:         {caja: [560, 0, 900, 330], etiqueta: textura/rayado}
+  cruces:        {caja: [380, 250, 700, 480], etiqueta: color}
+  rostro:        {caja: [300, 520, 700, 800], etiqueta: facial}
+  figura_mano:   {caja: [150, 40, 440, 330], etiqueta: manos}
+  escalera:      {caja: [40, 300, 290, 900], etiqueta: contorno}
