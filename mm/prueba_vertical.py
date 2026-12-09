@@ -1,7 +1,7 @@
 """Prueba técnica 9:16 (1080×1920) con rostro legible (pedido (e) de la revisión de ChatGPT, PR #22).
 
 Maqueta neutra, NO es una propuesta de diseño: papel liso del propio calco, la pieza al ancho útil y el título/frase
-del YAML v5. Además mide la altura del rostro en px finales.  Uso: python prueba_vertical.py id1,id2
+del YAML v5.  Uso: python prueba_vertical.py id1,id2 [v2|v3]   (v2 por defecto → <id>_9x16.jpg; v3 → <id>_9x16_v3.jpg)
 """
 import os, sys
 import numpy as np
@@ -40,8 +40,9 @@ def fuente(n, tam):
     return ImageFont.load_default()
 
 
-def vertical(k):
-    pieza = Image.open(os.path.join(V2, f"{k}.png")).convert("RGB")
+def vertical(k, ver="v2"):
+    carpeta = V2 if ver == "v2" else os.path.join(AQUI, "estudio_lapiz", f"mente_en_movimiento_{ver}")
+    pieza = Image.open(os.path.join(carpeta, f"{k}.png")).convert("RGB")
     a = np.asarray(pieza)
     papel = tuple(int(v) for v in np.median(np.concatenate([a[:8].reshape(-1, 3), a[-8:].reshape(-1, 3)]), 0))
     lienzo = Image.new("RGB", (W, H), papel)
@@ -55,12 +56,13 @@ def vertical(k):
     d.text((MARGEN, 200), tit, fill=(35, 35, 35), font=fuente("georgiab.ttf", 84))
     d.text((MARGEN, 310), fr, fill=(60, 60, 60), font=fuente("DejaVuSans.ttf", 44))
     os.makedirs(OUT, exist_ok=True)
-    p = os.path.join(OUT, f"{k}_9x16.jpg")
+    p = os.path.join(OUT, f"{k}_9x16.jpg" if ver == "v2" else f"{k}_9x16_{ver}.jpg")
     lienzo.save(p, quality=90, optimize=True)
     return p, esc
 
 
 if __name__ == "__main__":
+    ver = sys.argv[2] if len(sys.argv) > 2 else "v2"
     for k in sys.argv[1].split(","):
-        p, esc = vertical(k)
+        p, esc = vertical(k, ver)
         print(p, f"escala pieza a 9:16 = {esc:.2f}")

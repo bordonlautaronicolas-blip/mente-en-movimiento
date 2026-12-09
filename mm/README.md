@@ -51,3 +51,21 @@ python comparar.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corre
 python prueba_vertical.py autocritica_corrector,rumiacion_pelicula                     # maqueta técnica 9:16
 ```
 Las salidas quedan en `revision/control/`. El perro canónico (`depresion_perro_gigante`) no se recalca: sale del SVG y la revisión pidió no tocarlo.
+
+## Segunda ronda de control: v3, zonas y catálogo modular
+Responde al método y pedido de ChatGPT en el canal #7. `calco.py` y `calco_v2.py` quedan intactos; los ajustes van en `calco_v3.py`.
+
+| archivo | qué hace |
+|---|---|
+| `calco_v3.py` | v2 + perforaciones en el tono + líneas de color con su color medido (detalle en el docstring) |
+| `control.py` + `revision/control/roi.yaml` | recortes 1:1 por zona anotada a mano (`revision/control/roi/`) y métricas auxiliares (`revision/control/metricas.md`) |
+| `pruebas_control.py` | no regresión: manifiesto, `calco_v2.py` intacto, perro idéntico v1 = v3, determinismo |
+| `revision/control/INFORME_CONTROL.md` | matriz por muestra y zona con la plantilla de ChatGPT |
+| `catalogo_modular.py` → `catalogo_modular/` | inventario verificable de las 92 piezas modulares existentes (ruta, px, sha256, generador y miniatura). No es una selección |
+
+```
+python calco_v3.py ansiedad_fabrica_futuros,rumiacion_pelicula,autocritica_corrector
+python control.py
+python -m unittest pruebas_control -v
+python catalogo_modular.py "<ruta a ted-style>"
+```

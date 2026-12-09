@@ -1,4 +1,4 @@
-"""Pares fuente / calco v1 / calco v2 al MISMO tamaño (pedido (e) de la revisión de ChatGPT, PR #22).
+"""Pares fuente / calco v1 / v2 / v3 al MISMO tamaño (pedido (e) de la revisión de ChatGPT, PR #22).
 
 Uso: python comparar.py id1,id2,...  → revision/control/<id>.jpg
 """
@@ -9,6 +9,7 @@ import calco as C
 AQUI = os.path.dirname(os.path.abspath(__file__))
 V1 = os.path.join(AQUI, "estudio_lapiz", "mente_en_movimiento")
 V2 = os.path.join(AQUI, "estudio_lapiz", "mente_en_movimiento_v2")
+V3 = os.path.join(AQUI, "estudio_lapiz", "mente_en_movimiento_v3")
 OUT = os.path.join(AQUI, "revision", "control")
 
 
@@ -20,9 +21,9 @@ def fuente(k, ancho):
     return im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
 
 
-def par(k, ancho=700):
+def par(k, ancho=560):
     cols = [("lámina (ampliada)", fuente(k, ancho))]
-    for nom, d in (("calco v1", V1), ("calco v2", V2)):
+    for nom, d in (("calco v1", V1), ("calco v2", V2), ("calco v3", V3)):
         p = os.path.join(d, f"{k}.png")
         if os.path.exists(p):
             im = Image.open(p).convert("RGB")
