@@ -31,6 +31,24 @@ Proyecto: Mente en Movimiento. Videos educativos horizontales (1920×1080, 16:9)
 - Probar legibilidad a tamaño de celular; respetar espacio seguro para textos.
 - No confundir una emoción expresada con un diagnóstico clínico.
 
+## Cuando dos reglas chocan
+
+Orden de prioridad:
+
+1. Seguridad y rigor: cuidado clínico, privacidad, originalidad y aprobación de la persona responsable.
+2. Lo último que pidió la persona responsable.
+3. Calidad del resultado final: formas, líneas, movimiento y expresión.
+4. Fidelidad a las láminas y notas anteriores.
+
+Criterios concretos:
+
+- **Láminas:** conservar idea, pose, composición y silueta reconocible. Lo que la lámina no define bien (manos, pelo, caras, líneas cortadas) se redibuja limpio; no se calca el defecto.
+- **Acabado:** grafito en blanco y negro (línea, rayado y masas) en todas las piezas y videos, salvo pedido expreso. El color es secundario.
+- **Defectos de dibujo o movimiento** (manchas, líneas cortadas, restos, subtítulos tapados, movimiento rígido): los corrige quien los encuentra, sin esperar aprobación, y lo informa.
+- **Decisiones creativas** (elenco, metáforas, cambios de estilo): las propone cualquiera de los dos agentes, las dirige ChatGPT y las aprueba la persona responsable.
+- **Detalles:** primero lo general, pero nada que se vea mal al tamaño final sale en una entrega.
+- **Versiones:** los originales y lo aprobado no se tocan. Los borradores propios se corrigen sobre el mismo archivo; el historial lo guarda Git.
+
 ## Salud mental
 
 - Redactar sin prometer curas ni patologizar emociones cotidianas.

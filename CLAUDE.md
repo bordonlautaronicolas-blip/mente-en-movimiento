@@ -12,7 +12,7 @@ Leer primero `AGENTS.md` y `docs/ART_DIRECTION.md`. Este repositorio está pensa
 
 ## Diseño visual
 
-Estética mixta: Modelo A (editorial artística) + Modelo C (surrealismo psicológico). El lápiz y el grano son posibles acabados, no la identidad visual completa. Formato objetivo 1920×1080.
+Estética mixta: Modelo A (editorial artística) + Modelo C (surrealismo psicológico). El acabado común es grafito en blanco y negro; la identidad la completan la composición, las metáforas y el movimiento. Si dos reglas chocan, vale el orden de `AGENTS.md`. Formato objetivo 1920×1080.
 
 ## Operación Git
 
