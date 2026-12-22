@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888"><canvas id=v></canvas>
+<script src=escenas.js></script><script>
+const W=1920,H=1080;let gl,gc,out,cx,P={},PL,fb,tx=[],SRC,SUBS=[];
+function sh(ty,s){const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+function prog(f){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);
+ const c={};return{p,u:n=>c[n]===undefined?c[n]=gl.getUniformLocation(p,n):c[n]};}
+function iniciar(motor,lapiz,subs){SRC=motor;SUBS=subs;gc=document.createElement('canvas');gc.width=W;gc.height=H;gl=gc.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});gl.getExtension('EXT_color_buffer_float');
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ PL=prog(lapiz);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ for(let i=0;i<2;i++){tx[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,W,H);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,tx[i],0);}
+ gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);out=document.getElementById('v');out.width=W;out.height=H;cx=out.getContext('2d');}
+const pad=(a,n)=>{a=(a||[]).flat();while(a.length<n)a.push(0);return new Float32Array(a);};
+function cuadro(t){const e=estado(t);if(!P[e.esc])P[e.esc]=prog(SRC.replace('#version 300 es','#version 300 es\n#define ESC '+e.esc));const p=P[e.esc];
+ gl.viewport(0,0,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.useProgram(p.p);const ps=[0,1,2].map(i=>e.p[i]||NADA);
+ gl.uniform2f(p.u('uRes'),W,H);gl.uniform3fv(p.u('uCam'),e.cam);gl.uniform3fv(p.u('uTgt'),e.tgt);gl.uniform1f(p.u('uFov'),e.fov);gl.uniform1f(p.u('uSlope'),e.pend||0);gl.uniform1f(p.u('uT'),t);
+ gl.uniform4fv(p.u('uJ[0]'),pad(ps,240));gl.uniform4fv(p.u('uD[0]'),pad(e.d,16));gl.uniform4fv(p.u('uO[0]'),pad(e.o,96));gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(PL.p);for(let i=0;i<2;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniform1i(PL.u('a'+i),i);}
+ const d=lg(su(e.cam,e.tgt));gl.uniform2f(PL.u('uRes'),W,H);gl.uniform1f(PL.u('uSeed'),Math.floor(t*6)%7);gl.uniform1f(PL.u('uPx'),540*e.fov/d);gl.uniform1f(PL.u('uRev'),e.rev);gl.uniform1f(PL.u('uBor'),e.bor);
+ gl.drawArrays(gl.TRIANGLES,0,3);cx.drawImage(gc,0,0);
+ cx.textAlign='center';for(const[a,b,s]of SUBS)if(t>=a&&t<b){cx.globalAlpha=Math.min(1,(t-a)/.15,(b-t)/.15);texto(s,1002,44);}
+ if(t>27.0){cx.globalAlpha=c01((t-27.0)/.5);texto('Pedir ayuda también es un paso.',150,72);cx.globalAlpha=c01((t-27.7)/.5);texto('Si estás en crisis o pensás en hacerte daño, buscá ayuda urgente en tu zona.',1002,34);}
+ cx.globalAlpha=1;}
+function texto(s,y,z){cx.font=`600 ${z}px "Segoe Print","Comic Sans MS",sans-serif`;cx.lineJoin='round';cx.lineWidth=12;cx.strokeStyle='#f6f4ee';cx.strokeText(s,W/2,y);cx.fillStyle='#242428';cx.fillText(s,W/2,y);}
+</script>
