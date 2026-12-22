@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888"><canvas id=v></canvas>
+<script src=escenas.js></script><script>
+const W=1920,H=1080;// paleta Kirón (tokens.css)
+const K={esm:'#006d71',e80:'#338a8d',e50:'#80b6b8',e30:'#b3d3d4',e10:'#e6f0f1',pino:'#0b3135',p80:'#3c5a5d',man:'#de5e39',m10:'#fcefeb',piz:'#5b6c73',z80:'#7c898f',z50:'#adb6b9',z30:'#ced3d5',gra:'#232323',n10:'#fcfcfc',nie:'#e0e0e0'};
+const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255);
+const ROPA={YO:[K.man,K.man,K.pino,K.pino],AMI:[K.n10,K.n10,K.piz,K.p80],PRO:[K.esm,K.esm,K.z50,K.piz]};   // torso, mangas, pantalón, pelo
+const QUIEN={1:['YO'],2:['YO'],3:['YO'],4:['YO','PRO'],5:['YO','AMI','PRO'],6:['YO','AMI']};
+const OBJ={60:K.z50,61:K.esm,62:K.piz,63:K.z50,64:K.e30,65:K.e30,66:K.man,68:K.e30,69:K.e30,70:K.pino,71:K.pino,72:K.pino,73:K.pino,74:K.e80,75:K.z80};
+function paleta(e){const c=Array(96).fill(K.nie),t=Array(96).fill(K.pino);
+ QUIEN[e].forEach((q,k)=>{const b=10+16*k,[to,ma,pa,pe]=ROPA[q];c[b+1]=to;c[b+2]=c[b+3]=ma;c[b+4]=c[b+5]=c[b+9]=K.m10;c[b+6]=c[b+7]=pa;c[b+8]=K.pino;c[b+10]=pe;if(q=='AMI')t[b+1]=K.esm;});
+ for(const i in OBJ)c[i]=OBJ[i];for(let i=81;i<89;i++)c[i]=K.pino;c[86]='#061d20';c[87]='#08272a';return[c,t].map(a=>new Float32Array(a.flatMap(hx)));}
+let gl,gc,out,cx,P={},PL,fb,tx=[],SRC,SUBS=[];
+function sh(ty,s){const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+function prog(f){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);
+ const c={};return{p,u:n=>c[n]===undefined?c[n]=gl.getUniformLocation(p,n):c[n]};}
+const IM={};
+async function marca(m){for(const[n,f,w]of m.fuentes){const F=new FontFace(n,`url(${f})`,{weight:w});await F.load();document.fonts.add(F);}
+ for(const k in m.img){const i=new Image();i.src=m.img[k];await i.decode();IM[k]=i;}}
+function iniciar(motor,lapiz,subs){SRC=motor;SUBS=subs;gc=document.createElement('canvas');gc.width=W;gc.height=H;gl=gc.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:true,premultipliedAlpha:true});gl.getExtension('EXT_color_buffer_float');
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ PL=prog(lapiz);fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ for(let i=0;i<2;i++){tx[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,W,H);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,tx[i],0);}
+ gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);out=document.getElementById('v');out.width=W;out.height=H;cx=out.getContext('2d');}
+const pad=(a,n)=>{a=(a||[]).flat();while(a.length<n)a.push(0);return new Float32Array(a);};
+function cuadro(t){const e=estado(t);if(!P[e.esc])P[e.esc]=prog(SRC.replace('#version 300 es','#version 300 es\n#define ESC '+e.esc));const p=P[e.esc];
+ gl.viewport(0,0,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.useProgram(p.p);const ps=[0,1,2].map(i=>e.p[i]||NADA);
+ gl.uniform2f(p.u('uRes'),W,H);gl.uniform3fv(p.u('uCam'),e.cam);gl.uniform3fv(p.u('uTgt'),e.tgt);gl.uniform1f(p.u('uFov'),e.fov);gl.uniform1f(p.u('uSlope'),e.pend||0);gl.uniform1f(p.u('uT'),t);
+ gl.uniform4fv(p.u('uJ[0]'),pad(ps,240));gl.uniform4fv(p.u('uD[0]'),pad(e.d,16));gl.uniform4fv(p.u('uO[0]'),pad(e.o,96));gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(PL.p);for(let i=0;i<2;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniform1i(PL.u('a'+i),i);}
+ const d=lg(su(e.cam,e.tgt));gl.uniform2f(PL.u('uRes'),W,H);gl.uniform1f(PL.u('uSeed'),Math.floor(t*6)%7);gl.uniform1f(PL.u('uPx'),540*e.fov/d);gl.uniform1f(PL.u('uRev'),e.rev);gl.uniform1f(PL.u('uBor'),e.bor);
+ const[pa,pt]=paleta(e.esc);gl.uniform3fv(PL.u('uPal[0]'),pa);gl.uniform3fv(PL.u('uTin[0]'),pt);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.drawArrays(gl.TRIANGLES,0,3);fondo(t);cx.drawImage(gc,0,0);
+ rotulos(e,t);
+ for(const[a,b,s]of SUBS)if(t>=a&&t<b)subtitulo(s,Math.min(1,(t-a)/.15,(b-t)/.15),t-a);
+ if(t>26.9)cierre(t);cx.globalAlpha=1;}
+// Niebla plano, trama que converge arriba a la derecha y logotipo abajo a la derecha (medidas del manual)
+function fondo(t){cx.globalAlpha=1;cx.fillStyle=K.nie;cx.fillRect(0,0,W,H);
+ cx.save();cx.translate(W,0);cx.scale(-1,1);cx.globalAlpha=.55;cx.drawImage(IM.trama,0,0,1266,1080);cx.restore();
+ const w=154,h=w*IM.logo.naturalHeight/IM.logo.naturalWidth;cx.globalAlpha=1;cx.drawImage(IM.logo,W-64-w,H-45-h,w,h);}
+function trazo(im,x,y,w,k){if(k<=0)return;const h=w*im.naturalHeight/im.naturalWidth;cx.save();cx.beginPath();cx.rect(x-4,y-4,(w+8)*E.io(c01(k)),h+8);cx.clip();cx.drawImage(im,x,y,w,h);cx.restore();}
+function subtitulo(s,al,dt){cx.globalAlpha=al;cx.textAlign='left';let x=64;const y=1020;cx.fillStyle=K.pino;
+ const ps=s.split('*').map((v,i)=>[v,i%2]);for(const paso of[0,1]){x=64;for(const p of ps){cx.font=`${p[1]?600:400} 46px "Clash Grotesk"`;cx.lineJoin='round';cx.lineWidth=14;cx.strokeStyle=K.nie;if(paso)cx.fillText(p[0],x,y);else cx.strokeText(p[0],x,y);const w=cx.measureText(p[0]).width;
+  if(paso&&p[0]=='tratamiento')trazo(IM.onda,x,y+8,w,(dt-2.0)/.5);x+=w;}}}
+function rotulos(e,t){if(e.esc!=3)return;const f=nz(su(e.tgt,e.cam)),r=nz(cr(f,[0,1,0])),u=cr(r,f);cx.textAlign='center';cx.fillStyle=K.pino;cx.font='400 62px "Waiting for the Sunrise"';
+ ['energía','sueño','ganas'].forEach((n,i)=>{const o=e.o[3+i];if(o[3]<.05)return;const d=su([o[0],o[1]-.30,o[2]],e.cam),z=dt(d,f);cx.globalAlpha=c01(o[3]/.62*1.6-.6);
+  const X=W/2+dt(d,r)/z*e.fov*H/2,Y=H/2-dt(d,u)/z*e.fov*H/2+40;cx.fillText(n,X,Y);cx.lineWidth=1.2;cx.strokeStyle=K.pino;cx.strokeText(n,X,Y);});}
+function cierre(t){cx.textAlign='left';cx.fillStyle=K.pino;const z=118;cx.font=`500 ${z}px "Clash Display"`;cx.letterSpacing='-1px';
+ [['Pedir ayuda',64],['también es',64+z*1.66],['un paso.',64]].forEach(([s,x],i)=>{const k=E.out(c01((t-27-i*.22)/.5));cx.globalAlpha=k;cx.fillText(s,x,300+i*z*1.1+(1-k)*24);});
+ const a=cx.measureText('Pedir ').width,w=cx.measureText('ayuda').width;cx.letterSpacing='0px';cx.globalAlpha=1;trazo(IM.doble,64+a,322,w,(t-27.8)/.5);
+ cx.globalAlpha=c01((t-28.1)/.5);cx.font='600 30px "Clash Grotesk"';cx.fillText('Si necesitás ayuda urgente en Argentina, llamá al 0800-999-0091. Es gratis y atiende las 24 horas.',64,982);
+ cx.font='400 25px "Clash Grotesk"';cx.fillStyle='#4f4f4f';cx.fillText('Material psicoeducativo. No reemplaza un proceso terapéutico.',64,1022);}
+</script>
