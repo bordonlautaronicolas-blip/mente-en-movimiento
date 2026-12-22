@@ -18,6 +18,8 @@ Un universo de psicología visual editorial, expresivo y surreal, capaz de repre
 
 ## Paleta inicial (propuesta, no colores oficiales de TED-Ed)
 
+Reservada para pedidos expresos: el acabado por defecto es grafito en blanco y negro (ver `AGENTS.md`).
+
 - Tinta: `#24243A`
 - Papel: `#F7F2E8`
 - Coral: `#F07868`
