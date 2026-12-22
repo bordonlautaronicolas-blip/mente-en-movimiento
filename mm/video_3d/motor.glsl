@@ -105,9 +105,9 @@ vec2 objetos(vec3 p){
   // sillones, enredo y ovillo
   for(int i=0;i<2;i++){float sg=i==0?-1.:1.;vec3 q=p-vec3(sg*1.2,0,0);q.x*=-sg;
     float bd=length(q-vec3(0,.45,0))-.95; if(bd>.3){u(r,bd,68.);continue;}
-    float d=box(q-vec3(.04,.27,0),vec3(.38,.19,.42),.1);
-    vec3 e=q-vec3(-.38,.62,0);e.xy=rot(.12)*e.xy;d=smin(d,box(e,vec3(.12,.52,.42),.11),.04);
-    vec3 z=vec3(q.xy,abs(q.z));d=smin(d,box(z-vec3(.02,.42,.43),vec3(.36,.2,.09),.085),.03);
+    float d=box(q-vec3(.04,.27,0),vec3(.34,.19,.45),.1);
+    vec3 e=q-vec3(-.38,.62,0);e.xy=rot(.12)*e.xy;d=smin(d,box(e,vec3(.12,.52,.46),.11),.04);
+    vec3 z=vec3(q.xy,abs(q.z));d=smin(d,box(z-vec3(.0,.42,.46),vec3(.32,.2,.09),.085),.03);
     u(r,d,68.+float(i));}
   vec3 c=uO[0].xyz;float bd=length(p-c)-.42;
   if(bd>.15) u(r,bd,70.); else for(int i=0;i<9;i++){float f=float(i);float R=uO[2+i/4][i%4];if(R<.02)continue;
@@ -165,7 +165,7 @@ float base(float id,vec3 p,vec3 n,out float tinta,float aa){
     return 0.;}
   if(id<58.){int k=int((id-10.)/16.);int o=k*20;float w=mod(id-10.,16.);
     if(w<3.5){float t=uJ[o].w;
-      if(uJ[o+8].w>.5&&w<1.5){float s=dot(p-uJ[o].xyz,normalize(uJ[o+1].xyz-uJ[o].xyz));tinta=.75*smoothstep(.35,.6,sin(s*52.));}
+      if(uJ[o+8].w>.5&&w<1.5){float s=dot(p-uJ[o].xyz,normalize(uJ[o+1].xyz-uJ[o].xyz));tinta=.95*smoothstep(.2,.45,sin(s*46.));}
       return t;}
     if(w<5.5) return .0;
     if(w<7.5) return uJ[o+1].w;
@@ -207,5 +207,6 @@ void main(){
   if(piel) tono=(1.-smoothstep(.0,.45,dif*mix(.55,1.,sh)))*.30+(1.-oc)*.22;
   if(h.y<1.5) tono=max(0.,tono-.07)*1.08;
   g0=vec4(dot(n,gR),dot(n,gU),t,h.y);
+  if(h.y>1.5&&!piel){tono=(1.-smoothstep(.05,.75,luz))*.62+(1.-oc)*.34;}
   vec3 z=p-(h.y>9.&&h.y<58.?uJ[int((h.y-10.)/16.)*20].xyz:(h.y>79.?uD[0].xyz:(h.y>60.&&h.y<63.?uO[0].xyz:vec3(0))));
   g1=vec4(clamp(tono,0.,1.),tinta,dot(z,gR),dot(z,gU));}

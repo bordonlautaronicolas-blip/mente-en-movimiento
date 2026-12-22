@@ -76,15 +76,15 @@ S[3]=t=>{const X=av(t)-1.3,al=a=>PEND*a,b=c01(((t-7.5)%.76)/.62),ti=sin(b*PI),n=
 S[4]=t=>{ // el enredo se deshace y se ordena en un ovillo
  const pr=kf(t,[[15.6,0],[19.9,1,'lin']]);const R=[];for(let i=0;i<9;i++)R.push((.17+.05*((i*7)%5)/4)*(1-E.io(c01((pr*9.6-i)/1.1))));
  const vivo=1+.05*sin(t*5);const hilo=kf(t,[[15.0,0],[15.6,1]]);const al=c01(pr*1.15);
- const sil=(sg,o)=>{const x=sg*1.14;const F=[-sg,0,0];return{cad:V(x,.56,0),giro:-sg*(PI/2-.42),incl:.05,pieL:V(x-sg*.56,.065,sg*.13+.12),pieR:V(x-sg*.50,.065,-sg*.13+.12),rod:[-sg,.5,.2],...o};};
+ const sil=(sg,o)=>{const x=sg*1.14;const F=[-sg,0,0];return{cad:V(x,.56,0),giro:-sg*(PI/2-.28),incl:.05,pieL:V(x-sg*.56,.065,sg*.11),pieR:V(x-sg*.54,.065,-sg*.11),rod:[-sg,.9,0],...o};};
  const yo=persona({...YO,...sil(-1,{}),incl:kf(t,[[15,.34],[19.8,.02]])+.01*sin(t*2),cabP:kf(t,[[15,.55],[16.4,.30],[17.8,.0],[19.6,-.14]]),cabR:kf(t,[[15,.12],[18,0]]),cabY:kf(t,[[15,-.25],[16.2,.1]]),
-  manoL:V(-.80,.74,-.02+.0),manoR:V(-.86,.74,.26),codoL:[-.3,-.8,-.6],codoR:[-.3,-.8,.7],ojo:parpadeo(t,[15.3,17.2,18.9])*kf(t,[[15,.6],[18,1]]),ceja:kf(t,[[16,1],[18.6,.1]]),boca:kf(t,[[16.5,-1],[19,1]])});
+  manoL:V(-.80,.72,-.05),manoR:V(-.80,.72,.14),codoL:[-.3,-.8,-.6],codoR:[-.3,-.8,.7],ojo:parpadeo(t,[15.3,17.2,18.9])*kf(t,[[15,.6],[18,1]]),ceja:kf(t,[[16,1],[18.6,.1]]),boca:kf(t,[[16.5,-1],[19,1]])});
  const w=t*5.2*(t>15.6&&t<19.95?1:0);const mov=t>15.6&&t<19.95?1:0;const Bp=V(.56,.98,.20);
  const pro=persona({...PRO,...sil(1,{}),incl:.16+.02*sin(t*1.7),cabP:.10+.05*sin(t*2.6)*mov,cabY:.05,cabR:-.06,manoL:ad(Bp,[.06,-.10,.10]),
   manoR:ad(Bp,[-.02+.12*cos(w)*mov,.05+.12*sin(w)*mov,-.12]),codoL:[.3,-.9,.6],codoR:[.3,-.9,-.5],ojo:parpadeo(t,[16.1,18.2]),ceja:.2,boca:.8});
  const C=V(-1.02,2.02+.02*sin(t*2.3),.05);
  return{esc:4,p:[yo,pro],o:[[...C,sin(t*.8)*.5+t*.25],[...Bp,.03*hilo+.115*Math.cbrt(pr)],R.slice(0,4).map(v=>v*vivo),R.slice(4,8).map(v=>v*vivo),[R[8]*vivo,0,0,0],
-   [...mx(ad(C,[.2,-.08,0]),Bp,1-hilo).map((v,i)=>i==1?v-.55*E.io(c01((pr-.9)/.1)):v),hilo*(1-c01((pr-.97)/.03))],[.16-.08*sin(t*3)*mov,0,0,0]],
+   [...mx(mx(ad(C,[.2,-.08,0]),ad(C,[-.02,.054-R[8],.05]),E.io(c01((pr-.45)/.3))),Bp,1-hilo).map((v,i)=>i==1?v-.55*E.io(c01((pr-.9)/.1)):v),hilo*(1-c01((pr-.97)/.03))],[.16-.08*sin(t*3)*mov,0,0,0]],
   cam:V(kf(t,[[14,-1.0],[20.5,1.0]]),1.45,kf(t,[[14,5.4],[20.5,5.0]])),tgt:V(-.02,1.06,0),fov:2.75};};
 S[5]=t=>{ // una persona no puede sola; llegan dos y el peso sube
  const sube=kf(t,[[23.7,0],[24.0,-.05],[24.7,1,'back']]),llega=kf(t,[[21.7,0],[23.2,1,'lin']]),jun=kf(t,[[23.15,0],[23.6,1]]);
@@ -108,7 +108,7 @@ S[6]=t=>{ // acompañada; el perro sigue ahí, chico y tranquilo
  const p=persona({...YO,...yo,incl:.10+.012*sin(t*2),lado:.07*ab,cabP:.02,cabY:kf(t,[[26.6,0],[27.3,.55],[28.6,.55],[29.3,-.35]]),cabR:-.12*ab,ojo:parpadeo(t,[27.4,29.0]),ceja:.1,boca:.9});
  const q=persona({...AMI,...am,incl:.10+.012*sin(t*2+1),lado:-.04,cabP:.03,cabY:kf(t,[[26.6,-.2],[27.2,-.55]]),cabR:.06,ojo:parpadeo(t,[26.9,28.5]),ceja:.1,boca:.9,manoR:mx(am.manoR,V(-.16,.70,.03),ab),codoR:[-.2,.1,-1]});
  return{esc:6,p:[p,q],d:[[-1.05,0,.12,.5],[-.45,kf(t,[[27.6,.3],[28.4,-.55]]),-.05,0],[sin(t*2.4),sin(t*11)*.9,kf(t,[[28.6,0],[29.1,.22]]),1+.05*golpe(t,26.9)],[parpadeo(t,[27.2,28.9]),0,0,0]],
-  cam:V(kf(t,[[26.4,-.6],[31,.35]]),1.05,kf(t,[[26.4,4.5],[31,5.2]])),tgt:V(-.18,kf(t,[[26.4,.60],[31,.80]]),0),fov:2.95};};
-const CORTES=[[0,3.35],[3.35,7.6],[7.6,14.0],[14.0,20.5],[20.5,26.4],[26.4,31.01]];
+  cam:V(kf(t,[[26.4,-1.75],[31.4,-1.0]]),1.05,kf(t,[[26.4,5.2],[31.4,5.0]])),tgt:V(-1.42,.66,0),fov:3.0};};
+const CORTES=[[0,3.35],[3.35,7.6],[7.6,14.0],[14.0,20.5],[20.5,26.4],[26.4,33.01]];
 function estado(t){let i=CORTES.findIndex(c=>t<c[1]);if(i<0)i=5;const c=CORTES[i],e=S[i+1](t);
  e.rev=E.lin(c01((t-c[0]+.08)/(i==0?.75:.42)));e.bor=i==5?0:c01((t-c[1]+.26)/.26);return e;}

@@ -1,7 +1,7 @@
 #version 300 es
 // Lápiz sobre papel: contorno con presión y temblor, rayado que sigue el volumen, difumino y grano.
 precision highp float;
-out vec4 o; uniform sampler2D a0,a1; uniform vec2 uRes; uniform float uSeed,uPx,uRev,uBor;
+out vec4 o; uniform sampler2D a0,a1; uniform vec2 uRes; uniform vec3 uPal[96],uTin[96]; uniform float uSeed,uPx,uRev,uBor;
 float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
 float F(vec2 p){return .5*N(p)+.3*N(p*2.1+7.)+.2*N(p*4.3+3.);}
@@ -36,17 +36,21 @@ void main(){
   tk=max(tk,.72*rayas(h,nz,.45,9.,t,uSeed+4.)*smoothstep(.36,.60,t));
   tk=max(tk,.80*rayas(h,nz,1.35,7.5,t,uSeed+7.)*smoothstep(.58,.80,t));
   if(piel) tk*=.6;
-  float dif=t*t*.62+.10*smoothstep(.05,.4,t);
-  float masa=smoothstep(.72,.97,t)*.95;
-  float gg=smoothstep(.16,.62,gr*.65+gf*.35);
-  float ink=1.-(1.-tk*mix(.55,1.,gg))*(1.-dif*mix(.5,1.,gg));
-  ink=1.-(1.-ink)*(1.-masa*mix(.62,1.,smoothstep(.2,.45,gr)));
-  if(g.y<0.) ink=mix(ink,.02,-g.y);
-  if(m.w<1.5) g.y*=smoothstep(130.,190.,u.y);
-  if(g.y>0.) ink=1.-(1.-ink)*(1.-g.y*mix(.8,1.,gg)*.95);
-  e*=mix(.72,1.,gg);ink=1.-(1.-ink)*(1.-.97*e)*(1.-.5*e2*mix(.4,1.,gg));
+  // color plano de la paleta con textura de lápiz + sombra rayada en el mismo color, más oscuro
+  int id=int(m.w+.5);bool fondo=m.w<1.5;vec3 C=uPal[id],NB=vec3(.878),PI_=vec3(.043,.192,.208);
+  float gg=smoothstep(.16,.62,gr*.65+gf*.35),osc=1.-dot(C,vec3(.3,.6,.1));
+  float dif=t*t*.5+.08*smoothstep(.05,.4,t);
+  float s1=1.-(1.-tk*mix(.55,1.,gg))*(1.-dif*mix(.5,1.,gg));
+  vec3 S=piel?mix(C,vec3(.357,.424,.451),.75):mix(C*.42,PI_*.8,.55);
+  vec3 F=mix(C,mix(C,vec3(.965),.32),(1.-gg)*(.45+.4*osc));          // el papel asoma en el grano
+  F=mix(F,mix(C,vec3(.965),.22),.5*rayas(h,nz,1.0,6.5,.5,uSeed+12.)*(osc>.6?.55:.35)*(piel?0.:1.));
+  float al=1.;
+  if(fondo){F=vec3(.357,.424,.451);al=s1;} else F=mix(F,S,s1*(osc>.75?.85:.92));
+  if(g.y<0.) F=mix(F,vec3(.965),-g.y);
+  if(g.y>0.){float q=g.y*mix(.82,1.,gg);if(fondo){al=1.-(1.-al)*(1.-q*.8);}else F=mix(F,uTin[id],q);}
+  e*=mix(.76,1.,gg);float L=1.-(1.-.97*e)*(1.-.5*e2*mix(.4,1.,gg));
+  F=mix(F,PI_,al>0.?L/max(1.-(1.-al)*(1.-L),1e-4):0.);if(!fondo) al=1.; else al=1.-(1.-al)*(1.-L);
   // la escena se dibuja y se borra con trazos en diagonal
   float dg=(u.x*.8+(1080.-u.y)*.6)/2184.;float st=N(vec2((u.x*.6-u.y*.8)*.045,(u.x*.8+u.y*.6)*.004));
-  float z=dg*.72+st*.28;ink*=smoothstep(z-.015,z+.035,uRev*1.06)*(1.-smoothstep(z-.035,z+.015,uBor*1.06));
-  vec3 pap=vec3(.965,.958,.935)*(1.-.035*(gr-.5)-.02*(gf-.5));vec2 v=c/uRes-.5;pap*=1.-.10*dot(v,v);
-  o=vec4(mix(pap,vec3(.13,.13,.15),clamp(ink,0.,1.)*.95),1.);}
+  float z=dg*.72+st*.28;al*=smoothstep(z-.015,z+.035,uRev*1.06)*(1.-smoothstep(z-.035,z+.015,uBor*1.06));
+  o=vec4(F*al,al);}
