@@ -39,7 +39,7 @@ CALCO5 = os.path.join(CACHE, "calco_v5")         # piezas del calco v5 (estudio_
 # ------------------------------------------------------------------ cámara: viajes a las metáforas
 T_BAT0, T_BAT1 = 9.05, 9.55          # persona → batería («Quita energía…»)
 T_BOLA0, T_BOLA1 = 11.85, 12.35      # batería → bola («…y hace que todo cueste más»)
-CAM_P2_FIN = (296.0, 550.0, 1.94)
+CAM_P2_FIN = (296.0, 550.0, 1.76)
 CAM_BAT = (-887.0, 527.0, 1.45)
 CAM_BOLA = (-2000.0, 515.0, 1.45)
 _camara_v1 = V.camara
@@ -58,11 +58,14 @@ def viaje(t, t0, t1, a, b):
 
 
 def camara(t):
-    if t < 7.5 or t >= 13.9:
+    if t < 7.5 or 13.9 <= t < V.T_MORF0:
         cam = _camara_v1(t)
+    elif t >= V.T_MORF0:                               # más abierto que v1: los subtítulos no pisan los cuerpos
+        cam = Ti.Camara(480, kf(t, [(V.T_MORF0, 520), (V.T_MORF1, 500, io3), (26.6, 500), (27.45, -420, io3)]),
+                        kf(t, [(V.T_MORF0, 1.34), (V.T_MORF1, 1.20, io3), (26.6, 1.23)]))
     elif t < T_BAT0:
         cam = Ti.Camara(kf(t, [(7.5, 300), (T_BAT0, CAM_P2_FIN[0])]), kf(t, [(7.5, 548), (T_BAT0, CAM_P2_FIN[1])]),
-                        kf(t, [(7.5, 1.88), (T_BAT0, CAM_P2_FIN[2])]))
+                        kf(t, [(7.5, 1.70), (T_BAT0, CAM_P2_FIN[2])]))
     elif t < T_BAT1:
         cam = viaje(t, T_BAT0, T_BAT1, CAM_P2_FIN, CAM_BAT)
     elif t < T_BOLA0:
@@ -124,7 +127,36 @@ def ola(t):
     return extra
 
 
+def sin_grano(T):
+    """Quita el grano del papel de la pieza (la escena ya tiene el suyo)."""
+    return np.clip(T / 0.92, 0, 1)
+
+
 # ------------------------------------------------------------------ «Repartir el peso» desde el calco v5
+# La lámina dibuja la sombra de abajo de la roca pegada al pelo. Para animar, la roca se completa: borde inferior
+# (px de la pieza), sombra rayada en lugar de las manchas, y los puños pasan a la capa de las personas, por delante.
+BORDE_INF = [(235, 649), (325, 655), (440, 654), (540, 648), (640, 636), (738, 628), (875, 624), (970, 634), (1045, 634),
+             (1200, 653), (1350, 668), (1475, 679), (1560, 672), (1642, 642)]
+PUÑOS = [[(636, 510), (700, 492), (772, 502), (772, 572), (750, 610), (738, 645), (652, 645), (640, 580)],
+         [(1012, 552), (1035, 508), (1085, 492), (1140, 498), (1138, 560), (1126, 645), (1048, 645), (1040, 604),
+          (1010, 600)]]
+MANCHAS = [(262, 528, 552, 662), (578, 560, 652, 662), (1106, 572, 1182, 662), (1198, 545, 1495, 690)]
+SUELTOS = [(590, 652, 616, 735), (572, 750, 610, 794), (1026, 862, 1100, 902)]     # restos de hojas de color
+
+
+def _lineas_motor(hh, ww, trazos, seed):
+    h, b = (V.Lz.Hoja(ww, hh, seed=seed, acabado="ted") for _ in range(2))
+    for i, (pts, w) in enumerate(trazos):
+        h.linea_mano(pts, "linea", w=w, closed=False, partir=1e9, repaso=0.0, seed=seed + i, peso_luz=0.0)
+    out = []
+    for n, x in (("a", h), ("b", b)):
+        ruta = os.path.join(CACHE, f"_tmp_linea_{os.getpid()}_{n}.png")
+        x.guardar(ruta)
+        out.append(np.asarray(Image.open(ruta).convert("RGB"), np.float32))
+        os.remove(ruta)
+    return sin_grano(V.transmitancia(out[0], out[1]))
+
+
 def preparar_apoyo():
     """Como video.preparar_apoyo, con la pieza del calco v5: la roca ya trae el rayado del motor (se usa tal
     cual) y las personas son línea y grafito. Devuelve (spr_roca, spr_personas, rig)."""
@@ -142,34 +174,44 @@ def preparar_apoyo():
                             cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))) > 0
     from skimage.morphology import remove_small_holes
     roca = remove_small_holes(roca, max_size=6000)
-    lum = img.mean(2) / 255.0
-    linea = lum < 0.45
-    zona = cv2.dilate(roca.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
-    cerca = cv2.dilate(roca.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (33, 33))) > 0
-    nl, lab_l = cv2.connectedComponents(linea.astype(np.uint8), connectivity=8)
-    tot = np.bincount(lab_l.ravel(), minlength=nl)
-    den = np.bincount(lab_l[cerca].ravel(), minlength=nl)
-    de_roca = (den / np.maximum(tot, 1)) > 0.6
-    de_roca[0] = False
-    puños = np.zeros_like(linea)
-    for x0, y0, x1, y1 in ((615, 470, 795, 665), (995, 470, 1160, 665), (515, 590, 625, 690),
-                           (1145, 595, 1245, 695)):
-        puños[y0:y1, x0:x1] = True
-    linea_roca = (de_roca[lab_l] | ~puños) & cerca & linea
-    linea_roca[:440] |= linea[:440]
-    halo = cv2.dilate(linea_roca.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
-    linea_roca |= halo & (lum < 0.93) & ~puños
-    de_la_roca = linea_roca | zona                     # v5: dentro de la roca, línea y rayado del calco
-    de_la_roca[:440] = True
+    T = sin_grano(T)
+    X, Y = np.meshgrid(np.arange(ww), np.arange(hh))
+    bx, by = np.array(BORDE_INF, float).T
+    arriba = Y < np.interp(np.arange(ww), bx, by)[None, :]
+    centro = (X >= bx[0]) & (X <= bx[-1])
+    manchas = np.zeros((hh, ww), bool)
+    for x0, y0, x1, y1 in MANCHAS:
+        manchas[y0:y1, x0:x1] = True
+    puños = np.zeros((hh, ww), np.uint8)
+    for pol in PUÑOS:
+        cv2.fillPoly(puños, [np.array(pol, np.int32)], 1)
+    puños = puños > 0
+    # roca completa: la máscara de la lámina + todo lo que queda encima del borde inferior en el centro
+    roca = np.where(centro, (roca | (Y > 480)) & arriba, roca)
+    zona = cv2.dilate(roca.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))) > 0
+    de_la_roca = np.where(centro, arriba, zona) | (Y < 440)
     T_roca = np.ones_like(T)
     T_roca[de_la_roca] = T[de_la_roca]
+    banda = centro & (Y > np.interp(np.arange(ww), bx, by)[None, :] - 16)
+    rehacer = (manchas | puños | banda) & de_la_roca & centro
+    T_roca[rehacer] = 1.0
+    from shapely.geometry import box
+    sombra = V.hoja_rayado(ww, hh, box(200, 480, 1700, 700), V.pasadas_zona(2.0), 71, "roca_sombra")
+    T_roca[rehacer] = sin_grano(sombra)[rehacer]
+    T_roca *= _lineas_motor(hh, ww, [(BORDE_INF, 9.0)], 73)
     T_pers = T.copy()
-    T_pers[de_la_roca] = 1.0
+    abajo = centro & (Y < np.interp(np.arange(ww), bx, by)[None, :] + 9)      # resto de la línea de la roca
+    T_pers[(de_la_roca | abajo) & ~puños] = 1.0
+    for x0, y0, x1, y1 in SUELTOS:
+        T_pers[y0:y1, x0:x1] = 1.0
+    T_pers *= _lineas_motor(hh, ww, [([(645, 565), (648, 600), (650, 652)], 9.0),
+                                     ([(1132, 545), (1129, 600), (1121, 652)], 9.0)], 75)   # borde tapado del brazo
     tapa_roca = cv2.GaussianBlur(roca.astype(np.float32), (0, 0), 1.2)
+    tapa_pers = cv2.GaussianBlur(cv2.erode(puños.astype(np.uint8), np.ones((9, 9))).astype(np.float32), (0, 0), 1.2)
     K = 1.0 / V.AP_S
     off = (-V.AP_X0 * K, -V.AP_Y0 * K)
     spr_roca = Ti.Sprite(T_roca, tapa_roca, K, off)
-    spr_pers = Ti.Sprite(T_pers, np.zeros((hh, ww), np.float32), K, off)
+    spr_pers = Ti.Sprite(T_pers, tapa_pers, K, off)
     roca_f = cv2.GaussianBlur(roca.astype(np.float32), (0, 0), 6)
 
     def infl_roca(X, Y):
@@ -208,7 +250,7 @@ class Bateria:
         img = np.asarray(Image.open(os.path.join(CACHE, "v5lineas", "agotamiento_bateria.png")).convert("RGB"),
                          np.float32)
         papel = np.percentile(img.reshape(-1, 3), 99.5, axis=0)
-        T = V.transmitancia(img, papel[None, None, :])
+        T = sin_grano(V.transmitancia(img, papel[None, None, :]))
         self.hh, self.ww = T.shape[:2]
         self.y0, self.y1 = 195, 790
         self.cuerpo = T.copy()
@@ -235,7 +277,7 @@ class Bateria:
         y0, y1 = self.y0, self.y1
         B = np.ones_like(self.cuerpo)
         xr = BAT_DER + dx - 8
-        B[:, :xr] = self.rayado[:, :xr]
+        B[:, :xr] = sin_grano(self.rayado[:, :xr])
         B[y0:y1, 205:290] *= self.izq
         wm = 190 + dx
         if wm > 2:
@@ -276,7 +318,7 @@ class Bola:
         img = np.asarray(Image.open(os.path.join(CALCO5, "depresion_arrastrando_bola.png")).convert("RGB"),
                          np.float32)
         papel = np.percentile(img.reshape(-1, 3), 99.5, axis=0)
-        T = V.transmitancia(img, papel[None, None, :])
+        T = sin_grano(V.transmitancia(img, papel[None, None, :]))
         hh, ww = T.shape[:2]
         K = 1.0 / BOLA_S
         self.spr = Ti.Sprite(T, np.zeros((hh, ww), np.float32), K, (-BOLA_X0 * K, -BOLA_Y0 * K))
@@ -389,7 +431,7 @@ class Escena2(V.Escena):
             pa = {"roca": V.pose_roca(t)}
             D = self.rig_apoyo.campo(pa, extra=ola(t))
             Ti.componer(img, self.fondo, Ti.muestrear(self.personas, cam, None, self.rig_apoyo, D, vib,
-                                                      mats=self._mats_ola(t, pa)), ocluir=False)
+                                                      mats=self._mats_ola(t, pa)))
         for a, b, ti in self.subs:
             if a - 0.2 <= t <= b + 0.2:
                 al = suave((t - a) / 0.15) * (1 - suave((t - b) / 0.15))
